@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, ChevronLeft, ChevronRight, GraduationCap, Maximize2, X } from 'lucide-react';
@@ -89,6 +89,23 @@ const PhotoTile = ({ photo, onOpen }) => (
 
 const Lightbox = ({ index, onClose, onStep, reducedMotion }) => {
   const photo = PHOTOS[index];
+  const rootRef = useRef(null);
+
+  // True full screen where the browser allows it (not iOS Safari); leaving it closes the viewer.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (el?.requestFullscreen && !document.fullscreenElement) {
+      el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+    }
+    const onChange = () => {
+      if (!document.fullscreenElement) onClose();
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
+  }, [onClose]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -107,15 +124,16 @@ const Lightbox = ({ index, onClose, onStep, reducedMotion }) => {
   }, [onClose, onStep]);
 
   const navBtn =
-    'absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 bg-black/40 backdrop-blur text-white/80 hover:bg-[#CFEA6B] hover:text-black hover:border-[#CFEA6B] inline-flex items-center justify-center transition-colors';
+    'absolute z-[2] top-1/2 -translate-y-1/2 w-11 h-11 rounded-full border border-white/15 bg-black/40 backdrop-blur text-white/80 hover:bg-[#CFEA6B] hover:text-black hover:border-[#CFEA6B] inline-flex items-center justify-center transition-colors';
 
   return (
     <motion.div
+      ref={rootRef}
       role="dialog"
       aria-modal="true"
       aria-label={photo.title}
       data-testid="photo-lightbox"
-      className="fixed inset-0 z-[90] bg-[rgba(6,6,5,0.96)] backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-10"
+      className="fixed inset-0 z-[90] bg-black overflow-hidden"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -127,7 +145,7 @@ const Lightbox = ({ index, onClose, onStep, reducedMotion }) => {
         onClick={onClose}
         aria-label="Close photo"
         autoFocus
-        className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-[#CFEA6B] hover:text-black inline-flex items-center justify-center transition-colors"
+        className="absolute top-4 right-4 z-[2] w-11 h-11 rounded-full bg-black/45 backdrop-blur text-white hover:bg-[#CFEA6B] hover:text-black inline-flex items-center justify-center transition-colors"
       >
         <X size={18} />
       </button>
@@ -137,18 +155,29 @@ const Lightbox = ({ index, onClose, onStep, reducedMotion }) => {
           key={photo.id}
           src={src(photo.id)}
           alt={photo.title}
+          decoding="async"
+          draggable={false}
           onClick={(e) => e.stopPropagation()}
-          className="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
-          initial={reducedMotion ? false : { opacity: 0, scale: 0.97 }}
+          className="absolute inset-0 w-full h-full object-contain select-none"
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.98 }}
+          exit={reducedMotion ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.99 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          drag={reducedMotion ? false : 'x'}
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -60 || info.velocity.x < -450) onStep(1);
+            else if (info.offset.x > 60 || info.velocity.x > 450) onStep(-1);
+          }}
         />
       </AnimatePresence>
 
-      <div className="mt-4 text-center" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="absolute inset-x-0 bottom-0 z-[2] pointer-events-none bg-gradient-to-t from-black/70 to-transparent pt-16 pb-5 text-center"
+      >
         <div className="font-display font-black text-lg text-white">{photo.title}</div>
-        <div className="font-mono text-[11px] text-white/45 mt-1">
+        <div className="font-mono text-[11px] text-white/55 mt-1">
           {photo.note} · {String(index + 1).padStart(2, '0')} / {String(PHOTOS.length).padStart(2, '0')}
         </div>
       </div>
@@ -192,10 +221,10 @@ const Photography = () => {
     <section id="photography" data-testid="photography-section" className="site-section bg-[#0a0a09]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
-          index="08"
+          index="06"
           label="Off the clock"
           title={[{ text: 'Street photography,' }, { text: 'after dark.', className: 'text-white/30' }]}
-          aside="Click any frame to view it full size. ← → to browse, Esc to close."
+          aside="Click any frame to open it full screen. ← → or swipe to browse, Esc to close."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-[220px] lg:auto-rows-[250px] gap-3">

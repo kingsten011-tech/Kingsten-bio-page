@@ -1102,12 +1102,25 @@ textarea:focus-visible {
 .amoeba-title { font-size: 15px; transition: font-size 0.45s ease; }
 @media (min-width: 1024px) { .amoeba-title { font-size: 16px; } }
 
+/* Write-up is always shown: small at rest, larger when the tile is magnified. */
 .amoeba-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  /* soft fade if a very narrow tile can't fit every line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  transition: opacity 0.3s ease;
 }
+.amoeba-text,
+.amoeba-text dd {
+  font-size: 11px;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.62);
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+.amoeba-kicker { font-size: 8.5px; margin-bottom: 1px; transition: font-size 0.45s ease; }
 .amoeba-fade { transition: opacity 0.3s ease; }
 .amoeba-plus { transition: transform 0.35s ease, color 0.35s ease; }
 
@@ -1118,16 +1131,16 @@ textarea:focus-visible {
     0 0 40px -12px rgba(207, 234, 107, 0.18);
 }
 .amoeba-tile[data-active] .amoeba-title { font-size: 19px; }
-.amoeba-tile[data-active] .amoeba-body {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.18s;
-}
+.amoeba-tile[data-active] .amoeba-body { -webkit-mask-image: none; mask-image: none; }
+.amoeba-tile[data-active] .amoeba-text,
+.amoeba-tile[data-active] .amoeba-text dd { font-size: 14.5px; color: rgba(255, 255, 255, 0.82); }
+.amoeba-tile[data-active] .amoeba-kicker { font-size: 10px; }
 .amoeba-tile[data-active] .amoeba-plus { transform: rotate(45deg); color: #CFEA6B; }
 .amoeba-tile[data-dim] { opacity: 0.55; }
-.amoeba-grid .amoeba-tile[data-dim] .amoeba-fade { opacity: 0; }
+.amoeba-grid .amoeba-tile[data-dim] .amoeba-fade,
+.amoeba-grid .amoeba-tile[data-dim] .amoeba-body { opacity: 0; }
 .amoeba-tile:focus-visible { outline: 2px solid #CFEA6B; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .amoeba-grid, .amoeba-cell, .amoeba-tile, .amoeba-title, .amoeba-body, .amoeba-fade, .amoeba-plus { transition: none !important; }
+  .amoeba-grid, .amoeba-cell, .amoeba-tile, .amoeba-title, .amoeba-body, .amoeba-text, .amoeba-text dd, .amoeba-kicker, .amoeba-fade, .amoeba-plus { transition: none !important; }
 }

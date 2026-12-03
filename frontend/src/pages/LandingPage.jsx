@@ -53,11 +53,11 @@ const LandingPage = () => {
         <ScrollReveal y={12} delay={140}>
           <Skills />
         </ScrollReveal>
-        <ScrollReveal y={12} delay={170}>
-          <Certifications />
-        </ScrollReveal>
         <ScrollReveal y={12} delay={185}>
           <Photography />
+        </ScrollReveal>
+        <ScrollReveal y={12} delay={170}>
+          <Certifications />
         </ScrollReveal>
         <ScrollReveal y={14} delay={200}>
           <Contact />

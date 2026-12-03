@@ -36,7 +36,7 @@ const Certifications = () => {
           <div>
             <SectionHeading
               compact
-              index="06"
+              index="07"
               label="Education"
               title={[{ text: 'Roots in business' }, { text: '& design.', className: 'text-white/30' }]}
             />
@@ -70,7 +70,7 @@ const Certifications = () => {
           <div>
             <SectionHeading
               compact
-              index="07"
+              index="08"
               label="Certifications"
               title={[{ text: 'Always' }, { text: 'sharpening.', className: 'text-white/30' }]}
             />

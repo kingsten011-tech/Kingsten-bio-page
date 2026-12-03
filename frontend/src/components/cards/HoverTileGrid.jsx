@@ -22,7 +22,7 @@ export const LABEL_STYLES = {
 };
 
 // Layout tuning
-const ROW_BASE = { 2: 165, 3: 176, 4: 180 }; // px per row at rest, by column count
+const ROW_BASE = { 2: 220, 3: 220, 4: 225 }; // default px per row at rest, by column count
 const ACTIVE_ROW = 2; // fr weight of the hovered row
 const IDLE_ROW = 0.8; // fr weight of the other rows while one is hovered
 const ACTIVE_COL = 2.6; // flex-grow of the hovered tile
@@ -31,9 +31,9 @@ const RESHUFFLE_PX = 240; // scroll distance between reshuffles
 
 const rand = (min, max) => +(min + Math.random() * (max - min)).toFixed(2);
 const makeSizes = (n) => ({
-  w: Array.from({ length: n }, () => rand(0.75, 1.4)),
-  h: Array.from({ length: n }, () => rand(0.82, 1.22)),
-  stack: Array.from({ length: n }, () => Math.round(rand(100, 138))),
+  w: Array.from({ length: n }, () => rand(0.82, 1.3)),
+  h: Array.from({ length: n }, () => rand(0.88, 1.14)),
+  stack: Array.from({ length: n }, () => Math.round(rand(150, 200))),
 });
 
 const columnsFor = (width) => (width >= 1280 ? 4 : width >= 1024 ? 3 : width >= 640 ? 2 : 1);
@@ -91,20 +91,20 @@ const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle }) => {
       </div>
       <h3 className="amoeba-title font-display font-black leading-tight tracking-tight text-white">{item.title}</h3>
       <div className="amoeba-body">
-        <div className="overflow-hidden">
+        <div>
           {item.problem ? (
-            <dl className="pt-2.5 space-y-2">
+            <dl className="amoeba-text pt-2 space-y-1.5">
               <div>
-                <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/40 mb-0.5">Problem</dt>
-                <dd className="text-[13px] text-white/75 leading-snug">{item.problem}</dd>
+                <dt className="amoeba-kicker font-mono uppercase tracking-[0.16em] text-white/40">Problem</dt>
+                <dd>{item.problem}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/40 mb-0.5">What I did</dt>
-                <dd className="text-[13px] text-white/75 leading-snug">{item.approach}</dd>
+                <dt className="amoeba-kicker font-mono uppercase tracking-[0.16em] text-white/40">What I did</dt>
+                <dd>{item.approach}</dd>
               </div>
             </dl>
           ) : (
-            <p className="text-[13px] text-white/75 leading-snug pt-2">{item.description}</p>
+            <p className="amoeba-text pt-2">{item.description}</p>
           )}
         </div>
       </div>
@@ -126,7 +126,7 @@ const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle }) => {
  * rest shrink to make room. The grid's total height stays fixed, so nothing
  * else on the page moves. Single-column phones fall back to an accordion.
  */
-const HoverTileGrid = ({ items, testIdPrefix }) => {
+const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
   const cols = useColumns();
   const reducedMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(null);
@@ -210,7 +210,7 @@ const HoverTileGrid = ({ items, testIdPrefix }) => {
       className="amoeba-grid"
       style={{
         gridTemplateRows: rowWeights.map((w) => `${w}fr`).join(' '),
-        height: rows.length * ROW_BASE[cols],
+        height: rows.length * rowBase[cols],
       }}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setActiveId(null)}
       onBlur={onBlur}

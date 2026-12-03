@@ -86,7 +86,7 @@ const CaseStudies = () => (
         title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-white/30' }]}
         aside="Hard hiring problems, what I did, and the result. Hover or tap a tile to read more."
       />
-      <HoverTileGrid items={problems} testIdPrefix="case-study" />
+      <HoverTileGrid items={problems} testIdPrefix="case-study" rowBase={{ 2: 270, 3: 295, 4: 280 }} />
     </div>
   </section>
 );
