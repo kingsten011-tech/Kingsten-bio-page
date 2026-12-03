@@ -6,43 +6,68 @@ import { brandGlowStyle } from '../lib/brandTokens';
 import { SectionHeading } from './motion/Advanced';
 import HoverTileGrid from './cards/HoverTileGrid';
 
-const FeatureProject = () => (
+const IN_PROGRESS = [
+  {
+    id: 'recruiter-canvas',
+    tag: 'BUILDING',
+    title: 'Recruiter Canvas',
+    body:
+      'A unified recruiting app joining ATS, scheduling and reporting, so recruiters spend less time on manual work and get clearer pipeline visibility.',
+    chips: ['Pipeline visibility', 'Faster hiring', 'Recruiter productivity'],
+  },
+  {
+    id: 'data-platform',
+    tag: 'SUPER NICHE',
+    title: 'Data Platform Hiring',
+    body:
+      'Hiring Senior and Principal engineers to build and architect a unified, real-time analytics platform from scratch: petabyte-scale distributed ingestion (Flink) and real-time MPP/OLAP query engines (StarRocks / Trino), from ground zero.',
+    chips: ['Senior / Principal', 'Flink', 'StarRocks · Trino', 'Petabyte scale'],
+  },
+  {
+    id: 'fde',
+    tag: 'NEW TEAM',
+    title: 'Forward Deployed Engineers',
+    body:
+      'Hiring Principal Forward Deployed Engineers at Atlassian who will be at the forefront of applied AI, working directly with customers and cross-functional teams to deliver AI-powered solutions. A new team being hired and scaled.',
+    chips: ['Principal FDE', 'Applied AI', 'Customer-facing'],
+  },
+];
+
+const InProgressCard = ({ item }) => (
   <div
-    data-testid="featured-project"
-    className="premium-card-dark ambient-surface-dark spark-interactive bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl p-5 lg:p-6 lg:px-8 mb-3 relative overflow-hidden"
+    data-testid={`in-progress-${item.id}`}
+    className="premium-card-dark ambient-surface-dark spark-interactive h-full bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl p-5 lg:p-6 relative overflow-hidden flex flex-col"
     style={brandGlowStyle('atlassian')}
   >
     <CardGlowBorder dark brand />
-    <div className="relative z-[1] max-w-3xl">
-      <div className="flex items-center gap-3 mb-4 flex-wrap">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#FFD56B] text-black font-mono text-[10px] font-bold tracking-wider">
-          IN PROGRESS
-        </span>
+    <div className="relative z-[1] flex flex-col flex-1">
+      <div className="flex items-center justify-between gap-3 mb-4">
         <CompanyLogo id="atlassian" size="sm" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFD56B] text-black font-mono text-[9.5px] font-bold tracking-wider">
+          <span className="in-progress-dot w-1.5 h-1.5 rounded-full bg-black" />
+          {item.tag}
+        </span>
       </div>
-      <h3 className="font-display font-black text-xl lg:text-[28px] mb-2 tracking-tight leading-tight">
-        Recruiter Canvas
-      </h3>
-      <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-2xl">
-        A unified recruiting app joining ATS, scheduling and reporting, so recruiters spend less time on
-        manual work and get clearer pipeline visibility.
-      </p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        {['Pipeline visibility', 'Faster hiring', 'Recruiter productivity'].map((p, i) => (
+      <h3 className="font-display font-black text-xl lg:text-[24px] mb-2 tracking-tight leading-tight">{item.title}</h3>
+      <p className="text-[13px] text-white/70 leading-relaxed mb-4">{item.body}</p>
+      <div className="flex flex-wrap gap-1.5 mt-auto">
+        {item.chips.map((c) => (
           <span
-            key={i}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-[#CFEA6B]/30 bg-[#CFEA6B]/5 font-mono text-[10px] text-[#CFEA6B]"
+            key={c}
+            className="inline-flex items-center px-2.5 py-1 rounded-md border border-[#CFEA6B]/30 bg-[#CFEA6B]/5 font-mono text-[10px] text-[#CFEA6B]"
           >
-            → {p}
+            {c}
           </span>
         ))}
       </div>
-      <div className="flex flex-wrap gap-3">
-        {['#ats-integration', '#scheduling', '#analytics'].map((tag, i) => (
-          <span key={i} className="font-mono text-[11px] text-white/40">{tag}</span>
-        ))}
-      </div>
     </div>
+  </div>
+);
+
+const SubLabel = ({ children, live = false }) => (
+  <div className="flex items-center gap-2.5 mb-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/50">
+    <span className={`w-1.5 h-1.5 rounded-full ${live ? 'in-progress-dot bg-[#FFD56B]' : 'bg-[#CFEA6B]'}`} />
+    {children}
   </div>
 );
 
@@ -125,14 +150,20 @@ const Projects = () => (
         index="03"
         label="Notable Projects"
         title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-white/30' }]}
-        aside="Teams, tools and playbooks I built. Hover or tap a tile to read more."
+        aside="What I'm building now, plus teams, tools and playbooks already shipped. Hover or tap a tile to magnify it."
       />
 
-      <FocusCard index={0}>
-        <FeatureProject />
-      </FocusCard>
+      <SubLabel live>In progress · Atlassian</SubLabel>
+      <div className="grid md:grid-cols-3 gap-3 mb-8 lg:mb-10" data-testid="featured-project">
+        {IN_PROGRESS.map((item, i) => (
+          <FocusCard key={item.id} index={i} className="h-full">
+            <InProgressCard item={item} />
+          </FocusCard>
+        ))}
+      </div>
 
-      <HoverTileGrid items={projects} testIdPrefix="project" startIndex={1} />
+      <SubLabel>Shipped &amp; adopted</SubLabel>
+      <HoverTileGrid items={projects} testIdPrefix="project" />
     </div>
   </section>
 );

@@ -86,7 +86,8 @@ export const RevealText = ({
 export const CountUp = ({ value, prefix = '', suffix = '', decimals = 0, duration = 1.6 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  // Counts up every time it scrolls into view (either direction) and resets when it leaves.
+  const inView = useInView(ref, { amount: 0.6 });
   const [display, setDisplay] = useState(reducedMotion ? value : 0);
 
   useEffect(() => {
@@ -94,7 +95,10 @@ export const CountUp = ({ value, prefix = '', suffix = '', decimals = 0, duratio
       setDisplay(value);
       return undefined;
     }
-    if (!inView) return undefined;
+    if (!inView) {
+      setDisplay(0);
+      return undefined;
+    }
     const controls = animate(0, value, {
       duration,
       ease: EASE_OUT_EXPO,
@@ -230,7 +234,7 @@ export const Stagger = ({ children, index = 0, className = '' }) => {
       className={className}
       initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{ duration: 0.7, ease: MOTION_EASE, delay: index * 0.07 }}
     >
       {children}

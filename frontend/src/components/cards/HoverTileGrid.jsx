@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import CompanyLogo from '../CompanyLogo';
-import CardGlowBorder from '../motion/CardGlowBorder';
 import { brandGlowStyle } from '../../lib/brandTokens';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
@@ -28,6 +27,8 @@ const IDLE_ROW = 0.8; // fr weight of the other rows while one is hovered
 const ACTIVE_COL = 2.6; // flex-grow of the hovered tile
 const IDLE_COL = 0.8; // flex-grow of its row siblings
 const RESHUFFLE_PX = 240; // scroll distance between reshuffles
+const GAP = 12; // px, matches .amoeba-row gap
+const TILE_INSET = 34; // px: p-4 padding (2 × 16) + 1px border each side
 
 const rand = (min, max) => +(min + Math.random() * (max - min)).toFixed(2);
 const makeSizes = (n) => ({
@@ -48,7 +49,10 @@ const useColumns = () => {
   return cols;
 };
 
-const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle }) => {
+const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle, textWidth }) => {
+  // Text is laid out once at the tile's *final* width, so it never re-wraps mid-animation.
+  const fixed = textWidth ? { width: textWidth } : undefined;
+  const titleFixed = textWidth ? { width: active ? textWidth / 1.2 : textWidth } : undefined;
   const pointerType = useRef('mouse');
   return (
   <div
@@ -76,10 +80,9 @@ const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle }) => {
     onFocus={(e) => {
       if (e.currentTarget.matches(':focus-visible')) onActivate();
     }}
-    className="amoeba-tile group rounded-xl p-4 border border-white/10 flex flex-col overflow-hidden touch-manipulation cursor-pointer"
+    className="amoeba-tile group rounded-xl p-4 flex flex-col overflow-hidden touch-manipulation cursor-pointer"
     style={brandGlowStyle(item.companyId)}
   >
-    <CardGlowBorder brand />
     <div className="relative z-[1] flex flex-col flex-1 min-h-0">
       <div className="flex items-center justify-between gap-3 mb-3">
         <CompanyLogo id={item.companyId} size="sm" />
@@ -89,9 +92,11 @@ const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle }) => {
           {item.label}
         </span>
       </div>
-      <h3 className="amoeba-title font-display font-black leading-tight tracking-tight text-white">{item.title}</h3>
+      <h3 className="amoeba-title font-display font-black leading-tight tracking-tight text-white" style={titleFixed}>
+        {item.title}
+      </h3>
       <div className="amoeba-body">
-        <div>
+        <div key={active ? 'big' : 'small'} className="amoeba-body-inner" style={fixed}>
           {item.problem ? (
             <dl className="amoeba-text pt-2 space-y-1.5">
               <div>
@@ -135,6 +140,16 @@ const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
   const activeRef = useRef(null);
   activeRef.current = activeId;
 
+  // Track the grid's width so each tile's final text width can be computed up front.
+  const [gridWidth, setGridWidth] = useState(0);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(([entry]) => setGridWidth(entry.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [cols]);
+
   const reshuffle = useCallback(() => setSizes(makeSizes(items.length)), [items.length]);
 
   // New sizes each time the grid scrolls into view, and again every so often while scrolling past.
@@ -173,8 +188,9 @@ const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
 
   const activeRow = activeId ? rows.findIndex((row) => row.some(({ item }) => item.id === activeId)) : -1;
 
-  const tileFor = ({ item }) => (
+  const tileFor = ({ item }, textWidth) => (
     <Tile
+      textWidth={textWidth}
       item={item}
       active={activeId === item.id}
       dim={activeId !== null && activeId !== item.id}
@@ -215,19 +231,29 @@ const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
       onPointerLeave={(e) => e.pointerType === 'mouse' && setActiveId(null)}
       onBlur={onBlur}
     >
-      {rows.map((row, r) => (
+      {rows.map((row, r) => {
+        const growFor = (cell) =>
+          r !== activeRow ? sizes.w[cell.index] : cell.item.id === activeId ? ACTIVE_COL : IDLE_COL;
+        const total = row.reduce((sum, cell) => sum + growFor(cell), 0);
+        const free = gridWidth - GAP * (row.length - 1);
+        return (
         <div key={r} className="amoeba-row">
           {row.map((cell) => {
-            const grow =
-              r !== activeRow ? sizes.w[cell.index] : cell.item.id === activeId ? ACTIVE_COL : IDLE_COL;
+            const grow = growFor(cell);
+            const textWidth = gridWidth ? Math.floor((free * grow) / total - TILE_INSET) : undefined;
             return (
-              <div key={cell.item.id} className="amoeba-cell" style={{ flexGrow: grow }}>
-                {tileFor(cell)}
+              <div
+                key={cell.item.id}
+                className={`amoeba-cell ${cell.item.id === activeId ? 'is-active' : ''}`}
+                style={{ flexGrow: grow }}
+              >
+                {tileFor(cell, textWidth)}
               </div>
             );
           })}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

@@ -1072,12 +1072,19 @@ textarea:focus-visible {
   line-height: 1;
 }
 
-/* ---- Amoeba tile grid (Notable Projects / Problems Solved) ---- */
+/* ---- Amoeba tile grid (Notable Projects / Problems Solved) ----
+   Only flex-grow / grid rows animate as layout; everything else (glow, shadow,
+   title zoom, fades) is transform/opacity so the compositor can run it at the
+   display's full refresh rate. Text never animates font-size: it swaps size
+   while invisible and fades back in. */
 .amoeba-grid {
+  --amoeba-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --amoeba-dur: 0.7s;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  transition: grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  contain: layout;
+  transition: grid-template-rows var(--amoeba-dur) var(--amoeba-ease);
 }
 .amoeba-row { display: flex; gap: 12px; min-height: 0; }
 .amoeba-cell {
@@ -1086,20 +1093,58 @@ textarea:focus-visible {
   flex-shrink: 1;
   min-width: 0;
   min-height: 0;
-  transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1), min-height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: flex-grow var(--amoeba-dur, 0.7s) var(--amoeba-ease, ease), min-height 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
+/* Shadow + lime halo on their own layer: fades with opacity only */
+.amoeba-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  pointer-events: none;
+  box-shadow: 0 26px 60px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(207, 234, 107, 0.16),
+    0 0 44px -10px rgba(207, 234, 107, 0.22);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  will-change: opacity;
+}
+.amoeba-cell.is-active::before { opacity: 1; }
 .amoeba-stack { display: flex; flex-direction: column; gap: 12px; }
 .amoeba-stack .amoeba-cell { flex: 0 0 auto; }
 
+/* Solid fill + brand-tinted solid border. (Gradient borders/masks repaint on
+   every frame while tiles resize, which is what made the motion stutter.) */
 .amoeba-tile {
+  --amoeba-fill: #121211;
   position: absolute;
   inset: 0;
-  background: #121211;
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease, opacity 0.45s ease;
+  background: var(--amoeba-fill);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-color: color-mix(in srgb, var(--card-glow-edge, rgba(255, 255, 255, 0.2)) 45%, rgba(255, 255, 255, 0.07));
+  contain: layout paint style;
+  transition: opacity 0.45s ease;
 }
+/* Lime active border fades in on its own layer */
+.amoeba-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(207, 234, 107, 0.45);
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.amoeba-tile[data-active]::after { opacity: 1; }
 .amoeba-stack .amoeba-tile { position: relative; inset: auto; min-height: inherit; }
 
-.amoeba-title { font-size: 15px; transition: font-size 0.45s ease; }
+.amoeba-title {
+  font-size: 15px;
+  transform-origin: 0 0;
+  transition: transform var(--amoeba-dur, 0.7s) var(--amoeba-ease, ease), margin 0.35s ease;
+  will-change: transform;
+}
 @media (min-width: 1024px) { .amoeba-title { font-size: 16px; } }
 
 /* Write-up is always shown: small at rest, larger when the tile is magnified. */
@@ -1108,30 +1153,34 @@ textarea:focus-visible {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  /* soft fade if a very narrow tile can't fit every line */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
   transition: opacity 0.3s ease;
 }
+/* soft fade if a very narrow tile can't fit every line */
+.amoeba-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: linear-gradient(to bottom, transparent, var(--amoeba-fill, #121211));
+  pointer-events: none;
+}
+.amoeba-tile[data-active] .amoeba-body::after { opacity: 0; }
+.amoeba-body-inner { animation: amoebaTextIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.14s both; }
+@keyframes amoebaTextIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
 .amoeba-text,
-.amoeba-text dd {
-  font-size: 11px;
-  line-height: 1.42;
-  color: rgba(255, 255, 255, 0.62);
-  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
-}
-.amoeba-kicker { font-size: 8.5px; margin-bottom: 1px; transition: font-size 0.45s ease; }
-.amoeba-fade { transition: opacity 0.3s ease; }
-.amoeba-plus { transition: transform 0.35s ease, color 0.35s ease; }
+.amoeba-text dd { font-size: 11px; line-height: 1.42; color: rgba(255, 255, 255, 0.62); }
+.amoeba-kicker { font-size: 8.5px; margin-bottom: 1px; }
+.amoeba-fade { transition: opacity 0.35s ease; }
+.amoeba-plus { transition: transform 0.45s var(--amoeba-ease, ease), color 0.35s ease; }
 
-.amoeba-tile[data-active] {
-  background: #171715;
-  border-color: rgba(207, 234, 107, 0.4);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(207, 234, 107, 0.14),
-    0 0 40px -12px rgba(207, 234, 107, 0.18);
-}
-.amoeba-tile[data-active] .amoeba-title { font-size: 19px; }
-.amoeba-tile[data-active] .amoeba-body { -webkit-mask-image: none; mask-image: none; }
+
+.amoeba-grid .amoeba-tile[data-active] .amoeba-title { transform: scale(1.2); margin-bottom: 0.25em; }
+.amoeba-stack .amoeba-tile[data-active] .amoeba-title { font-size: 18px; }
 .amoeba-tile[data-active] .amoeba-text,
 .amoeba-tile[data-active] .amoeba-text dd { font-size: 14.5px; color: rgba(255, 255, 255, 0.82); }
 .amoeba-tile[data-active] .amoeba-kicker { font-size: 10px; }
@@ -1142,5 +1191,14 @@ textarea:focus-visible {
 .amoeba-tile:focus-visible { outline: 2px solid #CFEA6B; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .amoeba-grid, .amoeba-cell, .amoeba-tile, .amoeba-title, .amoeba-body, .amoeba-text, .amoeba-text dd, .amoeba-kicker, .amoeba-fade, .amoeba-plus { transition: none !important; }
+  .amoeba-grid, .amoeba-cell, .amoeba-cell::before, .amoeba-tile, .amoeba-title, .amoeba-body, .amoeba-fade, .amoeba-plus { transition: none !important; }
+  .amoeba-body-inner { animation: none; }
 }
+
+/* Pulsing "live" dot for in-progress work */
+.in-progress-dot { animation: inProgressPulse 1.8s ease-in-out infinite; }
+@keyframes inProgressPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .in-progress-dot { animation: none; } }
