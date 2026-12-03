@@ -76,7 +76,7 @@ export const LogoSelectorRow = ({
   ariaLabel = 'Select item',
 }) => (
   <div
-    className="logo-selector-row flex justify-center w-full"
+    className="logo-selector-row flex justify-start sm:justify-center min-w-0 max-w-full"
     data-testid={`${testIdPrefix}-row`}
     role="tablist"
     aria-label={ariaLabel}

@@ -270,8 +270,8 @@ const experiences = [
   },
 ];
 
-const ExperiencePanel = ({ exp }) => (
-  <ShowcasePanelShell brandId={exp.id} testId={`experience-card-${exp.id}`}>
+const ExperiencePanel = ({ exp, sizer = false }) => (
+  <ShowcasePanelShell brandId={exp.id} testId={sizer ? undefined : `experience-card-${exp.id}`}>
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-5 lg:gap-6 items-start">
       <div>
         <CompanyIdentityBlock brandId={exp.id} company={exp.company} badge={exp.badge} />
@@ -294,7 +294,7 @@ const ExperiencePanel = ({ exp }) => (
 
         <div
           className="grid sm:grid-cols-2 gap-2.5 lg:gap-3"
-          data-testid={`experience-points-${exp.id}`}
+          data-testid={sizer ? undefined : `experience-points-${exp.id}`}
         >
           {exp.sections.map((section) => (
             <ShowcaseSectionBlock key={section.title} title={section.title} items={section.items} />
@@ -310,7 +310,6 @@ const ExperiencePanel = ({ exp }) => (
 const Experience = () => {
   const [activeId, setActiveId] = useState('atlassian');
   const reducedMotion = usePrefersReducedMotion();
-  const activeExp = experiences.find((e) => e.id === activeId) ?? experiences[0];
 
   const selectorItems = useMemo(
     () =>
@@ -333,21 +332,21 @@ const Experience = () => {
           index="02"
           label="Experience"
           title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-white/30' }]}
-          aside="Select a company to explore scope and impact."
+          aside="Use the arrows, your ← → keys, swipe, or tap a logo to explore scope and impact."
         />
 
         <PremiumShowcase
           activeId={activeId}
           onSelect={setActiveId}
-          activeBrandId={activeExp.id}
           selectorItems={selectorItems}
+          renderPanel={(id, { sizer }) => (
+            <ExperiencePanel exp={experiences.find((e) => e.id === id) ?? experiences[0]} sizer={sizer} />
+          )}
           reducedMotion={reducedMotion}
           selectorTestIdPrefix="experience-selector"
           selectorAriaLabel="Select company"
           panelTestId="experience-showcase-panel"
-        >
-          <ExperiencePanel exp={activeExp} />
-        </PremiumShowcase>
+        />
       </div>
     </section>
   );

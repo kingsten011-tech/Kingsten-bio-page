@@ -11,7 +11,7 @@ const ShowcasePanelShell = ({ brandId, testId, children }) => {
   return (
     <article
       data-testid={testId}
-      className="premium-card ambient-surface spark-interactive relative z-[1] w-full rounded-3xl border border-white/10 overflow-hidden shadow-lg shadow-black/40"
+      className="premium-card ambient-surface spark-interactive relative z-[1] w-full h-full rounded-3xl border border-white/10 overflow-hidden shadow-lg shadow-black/40"
       style={{
         ...brandGlowStyle(brandId),
         background: `linear-gradient(148deg, ${brand.glow} 0%, rgba(22,22,20,0.96) 38%, #121210 72%)`,
