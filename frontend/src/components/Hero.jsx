@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDown, MapPin, Calendar } from 'lucide-react';
+import { ArrowDown, MapPin } from 'lucide-react';
 import HeroGlassLight from './motion/HeroGlassLight';
 import CardGlowBorder from './motion/CardGlowBorder';
 
@@ -198,14 +198,6 @@ const Hero = () => {
                 See the Journey
                 <ArrowDown size={13} className="group-hover:translate-y-0.5 transition-transform" />
               </button>
-              <a
-                href="#contact"
-                data-testid="schedule-call-btn"
-                className="premium-btn ambient-surface spark-interactive premium-btn-lime inline-flex items-center gap-2 bg-[#CFEA6B] hover:bg-[#bcd957] text-black pl-5 pr-4 py-3 rounded-full font-mono text-[13px] group"
-              >
-                <Calendar size={13} />
-                Schedule a Call
-              </a>
             </div>
             <div className="inline-flex items-center gap-2 font-mono text-[12px] text-black/60">
               <MapPin size={13} />
