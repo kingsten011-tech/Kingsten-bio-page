@@ -1243,15 +1243,14 @@ textarea:focus-visible {
 .amoeba-plus { transition: transform 0.45s var(--amoeba-ease, ease), color 0.35s ease; }
 
 
-.amoeba-grid .amoeba-tile[data-active] .amoeba-title { transform: scale(1.2); margin-bottom: 0.25em; }
+.amoeba-grid .amoeba-tile[data-active] .amoeba-title { transform: scale(1.1); margin-bottom: 0.25em; }
 .amoeba-stack .amoeba-tile[data-active] .amoeba-title { font-size: 18px; }
 .amoeba-tile[data-active] .amoeba-text,
-.amoeba-tile[data-active] .amoeba-text dd { font-size: 14.5px; color: rgba(255, 255, 255, 0.82); }
-.amoeba-tile[data-active] .amoeba-kicker { font-size: 10px; }
+.amoeba-tile[data-active] .amoeba-text dd { font-size: 12.75px; color: rgba(255, 255, 255, 0.82); }
+.amoeba-tile[data-active] .amoeba-kicker { font-size: 9.25px; }
 .amoeba-tile[data-active] .amoeba-plus { transform: rotate(45deg); color: #CFEA6B; }
-.amoeba-tile[data-dim] { opacity: 0.55; }
-.amoeba-grid .amoeba-tile[data-dim] .amoeba-fade,
-.amoeba-grid .amoeba-tile[data-dim] .amoeba-body { opacity: 0; }
+/* Neighbours stay readable (write-up and metric visible), just slightly receded */
+.amoeba-tile[data-dim] { opacity: 0.8; }
 .amoeba-tile:focus-visible { outline: 2px solid #CFEA6B; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

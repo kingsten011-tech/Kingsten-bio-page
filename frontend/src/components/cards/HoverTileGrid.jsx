@@ -22,10 +22,10 @@ export const LABEL_STYLES = {
 
 // Layout tuning
 const ROW_BASE = { 2: 230, 3: 238, 4: 238 }; // default px per row at rest, by column count
-const ACTIVE_ROW = 2; // fr weight of the hovered row
-const IDLE_ROW = 0.8; // fr weight of the other rows while one is hovered
-const ACTIVE_COL = 2.6; // flex-grow of the hovered tile
-const IDLE_COL = 0.8; // flex-grow of its row siblings
+const ACTIVE_ROW = 1.2; // fr weight of the hovered row
+const IDLE_ROW = 1; // fr weight of the other rows while one is hovered
+const ACTIVE_COL = 1.8; // flex-grow of the hovered tile
+const IDLE_COL = 0.9; // flex-grow of its row siblings
 const RESHUFFLE_PX = 240; // scroll distance between reshuffles
 const GAP = 12; // px, matches .amoeba-row gap
 const TILE_INSET = 34; // px: p-4 padding (2 × 16) + 1px border each side
@@ -52,7 +52,7 @@ const useColumns = () => {
 const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle, textWidth }) => {
   // Text is laid out once at the tile's *final* width, so it never re-wraps mid-animation.
   const fixed = textWidth ? { width: textWidth } : undefined;
-  const titleFixed = textWidth ? { width: active ? textWidth / 1.2 : textWidth } : undefined;
+  const titleFixed = textWidth ? { width: active ? textWidth / 1.1 : textWidth } : undefined;
   const pointerType = useRef('mouse');
   return (
   <div
