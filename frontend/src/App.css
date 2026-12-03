@@ -10,8 +10,9 @@
   isolation: isolate;
 }
 
-.scroll-flow-page main > * {
-  scroll-margin-top: 5rem;
+/* Land section headings clear of the floating nav when jumping from the menu. */
+.scroll-flow-page section[id] {
+  scroll-margin-top: 3rem;
 }
 
 html {

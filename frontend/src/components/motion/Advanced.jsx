@@ -23,7 +23,7 @@ export const RevealText = ({
   className = '',
   delay = 0,
   stagger = 0.045,
-  once = true,
+  once = false,
 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
@@ -62,12 +62,12 @@ export const RevealText = ({
                   <motion.span
                     className="inline-block will-change-transform"
                     initial={{ y: '105%', opacity: 0 }}
-                    animate={inView ? { y: '0%', opacity: 1 } : undefined}
-                    transition={{
-                      duration: 0.8,
-                      ease: EASE_OUT_EXPO,
-                      delay: delay + i * stagger,
-                    }}
+                    animate={inView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
+                    transition={
+                      inView
+                        ? { duration: 0.8, ease: EASE_OUT_EXPO, delay: delay + i * stagger }
+                        : { duration: 0 }
+                    }
                   >
                     {word}
                   </motion.span>
@@ -163,7 +163,7 @@ export const SectionHeading = ({
 }) => {
   const reducedMotion = usePrefersReducedMotion();
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { amount: 0.6 });
   const segments = Array.isArray(title) ? title : [{ text: title, className: '' }];
 
   return (
@@ -179,8 +179,8 @@ export const SectionHeading = ({
             aria-hidden="true"
             className="block h-px w-12 origin-left bg-[#CFEA6B]"
             initial={{ scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : undefined}
-            transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
+            animate={{ scaleX: inView ? 1 : 0 }}
+            transition={inView ? { duration: 0.9, ease: EASE_OUT_EXPO } : { duration: 0 }}
           />
         )}
         <span className={`font-mono text-[11px] uppercase tracking-[0.18em] text-white/50`}>
