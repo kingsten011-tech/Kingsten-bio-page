@@ -38,7 +38,7 @@ const EmailCard = () => {
   };
 
   return (
-    <div className="contact-tile contact-tile--lime relative overflow-hidden rounded-3xl bg-[#CFEA6B] text-black p-6 lg:p-7 h-full flex flex-col justify-between min-h-[200px] group">
+    <div className="contact-tile contact-tile--lime relative overflow-hidden rounded-3xl bg-[#CFEA6B] text-black p-6 lg:p-[clamp(18px,2.6vh,28px)] h-full flex flex-col justify-between min-h-[200px] lg:min-h-[clamp(140px,21vh,200px)] group">
       <div className="flex items-start justify-between">
         <span className="w-11 h-11 rounded-2xl bg-black text-[#CFEA6B] inline-flex items-center justify-center">
           <Mail size={18} />
@@ -78,7 +78,7 @@ const Contact = () => {
       className="relative bg-[#0a0a09] text-white overflow-hidden pt-16 sm:pt-20 lg:pt-24"
     >
       <div aria-hidden="true" className="contact-glow pointer-events-none absolute inset-0" />
-      <div className="relative max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div className="relative max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
         <div className="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-start">
           {/* Left */}
           <div>
@@ -91,7 +91,7 @@ const Contact = () => {
                 { text: 'Or just curious about the market?', className: 'block text-white/30 mt-1' },
               ]}
             />
-            <p className="text-[15px] lg:text-base text-white/60 leading-relaxed max-w-lg mb-8">
+            <p className="text-[15px] lg:text-base text-white/60 leading-relaxed max-w-lg mb-8 lg:mb-[clamp(16px,3.5vh,32px)]">
               I&apos;m happy to chat about hiring opportunities, engineering hiring, interview prep,
               mentorship, or anything talent-strategy.
             </p>
@@ -118,7 +118,7 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="contact-linkedin"
-                className="contact-tile premium-card-dark ambient-surface-dark spark-interactive relative overflow-hidden rounded-3xl bg-white/[0.03] border border-white/10 p-6 h-full flex flex-col justify-between min-h-[170px] group"
+                className="contact-tile premium-card-dark ambient-surface-dark spark-interactive relative overflow-hidden rounded-3xl bg-white/[0.03] border border-white/10 p-6 lg:p-[clamp(16px,2.4vh,24px)] h-full flex flex-col justify-between min-h-[170px] lg:min-h-[clamp(120px,17vh,170px)] group"
               >
                 <CardGlowBorder dark />
                 <div className="relative z-[4] flex items-start justify-between">
@@ -135,7 +135,7 @@ const Contact = () => {
             </Stagger>
 
             <Stagger index={2}>
-              <div className="contact-tile relative overflow-hidden rounded-3xl bg-white/[0.03] border border-white/10 p-6 h-full flex flex-col justify-between min-h-[170px]">
+              <div className="contact-tile relative overflow-hidden rounded-3xl bg-white/[0.03] border border-white/10 p-6 lg:p-[clamp(16px,2.4vh,24px)] h-full flex flex-col justify-between min-h-[170px] lg:min-h-[clamp(120px,17vh,170px)]">
                 <div className="flex items-start justify-between">
                   <span className="w-11 h-11 rounded-2xl bg-white/[0.06] text-[#CFEA6B] inline-flex items-center justify-center">
                     <Clock size={18} />
@@ -175,13 +175,13 @@ const Contact = () => {
       </div>
 
       {/* Oversized marquee */}
-      <div aria-hidden="true" className="relative mt-16 lg:mt-24 border-y border-white/5 py-6 lg:py-8 overflow-hidden">
+      <div aria-hidden="true" className="relative mt-16 lg:mt-[clamp(24px,6vh,96px)] border-y border-white/5 py-6 lg:py-[clamp(10px,2.4vh,32px)] overflow-hidden">
         <div className="flex w-max animate-marquee-slow">
           {[0, 1, 2].map((k) => (
             <div key={k} className="flex items-center flex-shrink-0">
               {["Let's build great teams", 'AI · Infra · Platform', 'Senior & leadership hiring'].map((t) => (
                 <React.Fragment key={t}>
-                  <span className="marquee-outline font-display font-black text-5xl sm:text-6xl lg:text-[88px] tracking-tight whitespace-nowrap px-6 lg:px-10">
+                  <span className="marquee-outline font-display font-black text-5xl sm:text-6xl lg:text-[clamp(52px,9vh,88px)] tracking-tight whitespace-nowrap px-6 lg:px-10">
                     {t}
                   </span>
                   <span className="text-[#CFEA6B] text-3xl lg:text-5xl">✦</span>

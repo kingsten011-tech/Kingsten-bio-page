@@ -172,7 +172,7 @@ export const SectionHeading = ({
 
   return (
     <div className={`site-section-header ${className}`}>
-      <div ref={ref} className="flex items-center gap-3 mb-5">
+      <div ref={ref} className="section-label-row flex items-center gap-3 mb-5">
         <span className={`font-mono text-[11px] tabular-nums text-[#CFEA6B]`}>
           {index}
         </span>
@@ -195,8 +195,8 @@ export const SectionHeading = ({
         <RevealText
           as="h2"
           segments={segments}
-          className={`font-display font-black leading-[1.04] tracking-tight max-w-3xl ${
-            compact ? 'text-[1.75rem] sm:text-[30px] lg:text-[40px]' : 'text-[2rem] sm:text-[36px] lg:text-[52px]'
+          className={`font-display font-black leading-[1.04] tracking-tight max-w-3xl lg:max-w-5xl ${
+            compact ? 'section-title-sm text-[1.75rem] sm:text-[30px] lg:text-[40px]' : 'section-title-lg text-[2rem] sm:text-[36px] lg:text-[52px]'
           } text-white ${titleClassName}`}
         />
         {aside ? (

@@ -53,7 +53,7 @@ const Skills = () => {
       data-testid="skills-section"
       className="site-section bg-[#0a0a09]"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="05"
           label="Skills"

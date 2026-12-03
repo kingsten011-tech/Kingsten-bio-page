@@ -78,15 +78,17 @@ const problems = [
 ];
 
 const CaseStudies = () => (
-  <section id="case-studies" data-testid="case-studies-section" className="site-section bg-[#0E0E0C]">
-    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+  <section id="case-studies" data-testid="case-studies-section" className="site-section panel-fill bg-[#0E0E0C]">
+    <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
       <SectionHeading
         index="04"
+        compact
         label="Problems Solved"
         title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-white/30' }]}
         aside="Hard hiring problems, what I did, and the result. Hover or tap a tile to read more."
       />
-      <HoverTileGrid items={problems} testIdPrefix="case-study" rowBase={{ 2: 275, 3: 300, 4: 298 }} />
+      <HoverTileGrid items={problems} testIdPrefix="case-study" rowBase={{ 2: 275, 3: 300, 4: 298 }}
+        fill />
     </div>
   </section>
 );

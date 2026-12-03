@@ -131,7 +131,7 @@ const Tile = ({ item, active, dim, testIdPrefix, onActivate, onToggle, textWidth
  * rest shrink to make room. The grid's total height stays fixed, so nothing
  * else on the page moves. Single-column phones fall back to an accordion.
  */
-const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
+const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE, fill = false }) => {
   const cols = useColumns();
   const reducedMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(null);
@@ -223,10 +223,11 @@ const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE }) => {
   return (
     <div
       ref={rootRef}
-      className="amoeba-grid"
+      className={`amoeba-grid ${fill ? 'panel-grow amoeba-fill' : ''}`}
       style={{
         gridTemplateRows: rowWeights.map((w) => `${w}fr`).join(' '),
         height: rows.length * rowBase[cols],
+        '--amoeba-min-h': `${rows.length * 150}px`,
       }}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setActiveId(null)}
       onBlur={onBlur}

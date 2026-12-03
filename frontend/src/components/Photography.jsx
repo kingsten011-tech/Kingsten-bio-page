@@ -218,24 +218,25 @@ const Photography = () => {
   ));
 
   return (
-    <section id="photography" data-testid="photography-section" className="site-section bg-[#0a0a09]">
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+    <section id="photography" data-testid="photography-section" className="site-section panel-fill bg-[#0a0a09]">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="06"
+          compact
           label="Off the clock"
           title={[{ text: 'Street photography,' }, { text: 'after dark.', className: 'text-white/30' }]}
           aside="Click any frame to open it full screen. ← → or swipe to browse, Esc to close."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-[220px] lg:auto-rows-[250px] gap-3">
+        <div className="panel-grow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 sm:auto-rows-[220px] lg:auto-rows-auto lg:grid-rows-3 gap-3 lg:min-h-[480px]">
           {/* Intro */}
           <Stagger index={0} className="sm:col-span-2 lg:col-span-1">
-            <div className="relative h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:p-6 flex flex-col justify-between gap-5 overflow-hidden">
-              <div className="w-10 h-10 rounded-xl bg-[#CFEA6B]/10 border border-[#CFEA6B]/20 text-[#CFEA6B] inline-flex items-center justify-center">
+            <div className="relative h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:p-[clamp(14px,2vh,24px)] flex flex-col justify-between gap-3 overflow-hidden">
+              <div className="w-10 h-10 lg:w-8 lg:h-8 rounded-xl bg-[#CFEA6B]/10 border border-[#CFEA6B]/20 text-[#CFEA6B] inline-flex items-center justify-center">
                 <Camera size={18} />
               </div>
               <div>
-                <p className="font-display font-bold text-[17px] lg:text-[19px] text-white/85 leading-snug tracking-tight">
+                <p className="font-display font-bold text-[17px] lg:text-[clamp(14px,1.9vh,18px)] text-white/85 leading-snug tracking-tight">
                   I'm an avid street photographer. I chase light, motion and reflections through
                   the city at night.{' '}
                   <span className="text-white/45">It's the same habit as sourcing: spot what others walk past.</span>
@@ -254,16 +255,16 @@ const Photography = () => {
 
           {/* Education */}
           <Stagger index={3} className="sm:col-span-2 lg:col-span-1">
-            <div className="relative h-full rounded-2xl bg-[#CFEA6B] text-black p-5 lg:p-6 flex flex-col justify-between gap-5 overflow-hidden">
+            <div className="relative h-full rounded-2xl bg-[#CFEA6B] text-black p-5 lg:p-[clamp(14px,2vh,24px)] flex flex-col justify-between gap-3 overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60">Studied it</span>
                 <GraduationCap size={18} />
               </div>
               <div>
-                <div className="font-display font-black text-[22px] lg:text-[26px] leading-[1.05] tracking-tight mb-2">
+                <div className="font-display font-black text-[22px] lg:text-[clamp(18px,2.6vh,26px)] leading-[1.05] tracking-tight mb-2">
                   BSc, Design &amp; Visual Communication
                 </div>
-                <p className="text-[13px] text-black/70 leading-snug">
+                <p className="text-[13px] lg:text-[clamp(11.5px,1.5vh,13px)] text-black/70 leading-snug">
                   PSG College of Arts and Science, 2012–2015. I chose the degree because I love photography.
                 </p>
               </div>

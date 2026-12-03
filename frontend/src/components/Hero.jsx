@@ -87,7 +87,7 @@ const TerminalWindow = () => {
           {done ? 'ready' : 'running'}
         </span>
       </div>
-      <div className="p-5 font-mono text-[12px] leading-relaxed min-h-[262px]">
+      <div className="p-5 font-mono text-[12px] leading-relaxed min-h-[262px] lg:min-h-[clamp(200px,30vh,262px)]">
         <div className="text-white/60 mb-3" aria-label={`$ ${TERMINAL_CMD}`}>
           <span className="text-[#CFEA6B]">$</span>{' '}
           <span aria-hidden="true">{TERMINAL_CMD.slice(0, typed)}</span>
@@ -181,7 +181,7 @@ const CompanyLogos = () => {
   // Duplicate the logos to create the infinite marquee effect
   const marqueeLogos = [...LOGOS, ...LOGOS, ...LOGOS];
   return (
-    <div className="mt-16 lg:mt-20">
+    <div className="mt-16 lg:mt-[clamp(20px,6vh,80px)]">
       <div className="flex items-center gap-3 mb-6">
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">Trusted by teams at</span>
         <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
@@ -223,9 +223,9 @@ const Hero = () => {
       <div aria-hidden="true" className="hero-grid absolute inset-0 z-[2] pointer-events-none" />
       <div aria-hidden="true" className="hero-lime-orb absolute z-[1] pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 relative z-10">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10 relative z-10">
         {/* Status pill */}
-        <div className="hero-reveal inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/10 rounded-full pl-2 pr-3.5 py-1.5 mb-10 backdrop-blur-sm shadow-[0_8px_24px_-16px_rgba(10,10,9,0.25)]">
+        <div className="hero-reveal inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/10 rounded-full pl-2 pr-3.5 py-1.5 mb-10 lg:mb-[clamp(16px,4vh,40px)] backdrop-blur-sm shadow-[0_8px_24px_-16px_rgba(10,10,9,0.25)]">
           <span className="relative flex h-2 w-2 ml-1">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#CFEA6B] opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#CFEA6B]"></span>
@@ -237,26 +237,26 @@ const Hero = () => {
 
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-start">
           <div className="hero-reveal hero-reveal-delay-1">
-            <div className="font-mono text-xs text-white/45 mb-5">// Hello, World</div>
+            <div className="hero-hello font-mono text-xs text-white/45 mb-5 lg:mb-[clamp(10px,2vh,20px)]">// Hello, World</div>
 
-            <h1 className="font-display font-black text-white leading-[0.95] tracking-tight mb-8">
+            <h1 className="font-display font-black text-white leading-[0.95] tracking-tight mb-8 lg:mb-[clamp(16px,3.5vh,32px)]">
               <RevealText
                 as="span"
                 text="Kingsten Jones."
-                className="block text-[44px] sm:text-[60px] lg:text-[76px] leading-[0.95] tracking-[-0.03em]"
+                className="block text-[44px] sm:text-[60px] lg:text-[clamp(54px,8.4vh,76px)] leading-[0.95] tracking-[-0.03em]"
                 delay={0.15}
               />
               <RevealText
                 as="span"
                 text="I hire the teams building"
-                className="block text-[24px] sm:text-[30px] lg:text-[42px] text-white/30 mt-4 leading-[1.08]"
+                className="block text-[24px] sm:text-[30px] lg:text-[clamp(30px,4.7vh,42px)] text-white/30 mt-4 lg:mt-[clamp(8px,1.6vh,16px)] leading-[1.08]"
                 delay={0.35}
                 stagger={0.035}
               />
               <RevealText
                 as="span"
                 text="AI, infrastructure, and"
-                className="block text-[24px] sm:text-[30px] lg:text-[42px] mt-1 leading-[1.08]"
+                className="block text-[24px] sm:text-[30px] lg:text-[clamp(30px,4.7vh,42px)] mt-1 leading-[1.08]"
                 delay={0.5}
                 stagger={0.035}
               />
@@ -264,7 +264,7 @@ const Hero = () => {
                 <RevealText
                   as="span"
                   text="large-scale software systems."
-                  className="relative z-10 block text-[24px] sm:text-[30px] lg:text-[42px] leading-[1.12]"
+                  className="relative z-10 block text-[24px] sm:text-[30px] lg:text-[clamp(30px,4.7vh,42px)] leading-[1.12]"
                   delay={0.62}
                   stagger={0.035}
                 />
@@ -285,12 +285,12 @@ const Hero = () => {
               </span>
             </h1>
 
-            <p className="text-[15px] lg:text-base text-white/70 max-w-xl leading-relaxed mb-9">
+            <p className="text-[15px] lg:text-base text-white/70 max-w-xl leading-relaxed mb-9 lg:mb-[clamp(18px,4vh,36px)]">
               Building engineering teams across India, Singapore, Australia, Hong Kong &amp; London.
               Currently building specialty teams at <span className="font-semibold text-white">Atlassian</span>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mb-7">
+            <div className="flex flex-wrap items-center gap-3 mb-7 lg:mb-[clamp(12px,2.6vh,28px)]">
               <Magnetic>
                 <button
                   onClick={() => scrollTo('experience')}

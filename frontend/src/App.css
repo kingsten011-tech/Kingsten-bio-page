@@ -26,6 +26,56 @@ html {
   .scroll-flow-page main section[id],
   .scroll-flow-page footer { scroll-snap-align: start; }
 }
+/* ---- Full-screen section panels (laptop / desktop) ----
+   Each section fills exactly one screen: the floating nav sits in the top
+   padding, the content is centred in the rest. Sizes inside use vh so the
+   whole section fits on shorter laptop screens too. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .scroll-flow-page section[id] { scroll-margin-top: 0; }
+  .scroll-flow-page .site-section,
+  .scroll-flow-page #contact,
+  .scroll-flow-page #hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 84px;
+    padding-bottom: clamp(16px, 3vh, 32px);
+  }
+  .scroll-flow-page .site-section > *,
+  .scroll-flow-page #hero > .relative { width: 100%; }
+  .scroll-flow-page .site-section-header { margin-bottom: clamp(0.85rem, 2.4vh, 1.75rem); }
+  .scroll-flow-page .site-section-header .section-label-row { margin-bottom: clamp(0.5rem, 1.4vh, 1.25rem); }
+  .scroll-flow-page .site-section-header h2.section-title-lg { font-size: clamp(34px, 5.4vh, 52px); }
+  .scroll-flow-page .site-section-header h2.section-title-sm { font-size: clamp(28px, 4.2vh, 40px); }
+  .scroll-flow-page .showcase-counter { display: none; }
+  /* Sections whose main block stretches to fill whatever height is left */
+  .scroll-flow-page .site-section.panel-fill { height: 100vh; height: 100svh; }
+  .scroll-flow-page .panel-fill > div { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .scroll-flow-page .panel-fill .panel-grow { flex: 1 1 auto; min-height: 0; }
+  .scroll-flow-page .panel-fill .amoeba-grid.amoeba-fill { height: auto !important; min-height: var(--amoeba-min-h); }
+  /* Tighter tiles in full-screen panels so the write-up stays visible at rest */
+  .scroll-flow-page .amoeba-fill .amoeba-tile { padding: 0.8rem 0.9rem; }
+  .scroll-flow-page .amoeba-fill .amoeba-tile > div > div:first-child { margin-bottom: 0.45rem; }
+  .scroll-flow-page .amoeba-fill .amoeba-tile .amoeba-text { padding-top: 0.3rem; }
+  .scroll-flow-page .amoeba-fill .amoeba-tile .amoeba-fade.mt-auto { padding-top: 0.4rem; }
+}
+/* Shorter laptop screens (e.g. 1366×768, 1280×720): tighten the densest panels */
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 780px) {
+  .scroll-flow-page .hero-hello { display: none; }
+  .scroll-flow-page .premium-showcase { --tw-space-y-reverse: 0; }
+  .scroll-flow-page .premium-showcase > * + * { margin-top: 0.75rem; }
+  .scroll-flow-page .premium-showcase .site-card-pad { padding-top: 1rem; padding-bottom: 1rem; }
+  .scroll-flow-page .premium-showcase .premium-card-inner { padding: 0.6rem 0.85rem; }
+  .scroll-flow-page .premium-showcase .company-identity-block { margin-bottom: 0.5rem; padding-bottom: 0.6rem; }
+  .scroll-flow-page .premium-showcase li { line-height: 1.45; }
+  .scroll-flow-page .premium-showcase .logo-selector-btn { width: 2.6rem; height: 2.6rem; min-width: 2.6rem; min-height: 2.6rem; }
+}
+/* Up to ~900px tall: the chips repeat what the in-progress write-ups already say */
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 900px) {
+  .scroll-flow-page .in-progress-chips { display: none; }
+}
 /* Lenis smooth scrolling (desktop) */
 html.lenis,
 html.lenis body { height: auto; }

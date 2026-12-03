@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
-const LABEL_CLEARANCE = 48; // px; matches `scroll-margin-top: 3rem` so labels clear the floating nav
+// Sections are full-screen panels on desktop (nav sits in their top padding), so land on their exact top.
+const PANELS = '(min-width: 1024px) and (min-height: 600px)'; // keep in sync with App.css
+// Below that, keep labels clear of the floating nav (matches `scroll-margin-top: 3rem`).
+const clearance = () => (window.matchMedia(PANELS).matches ? 0 : 48);
 const SNAP_AHEAD = 0.5; // glide forward onto a section whose start is within this fraction of the viewport
 const SNAP_BEHIND = 0.12; // or back onto one you overshot by less than this
 const IDLE = { trackpad: 140, mouse: 200 }; // ms without wheel input that ends a gesture
@@ -52,7 +55,7 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
 
     const starts = () =>
       [...document.querySelectorAll(selector)].map((el) =>
-        Math.max(0, layoutTop(el) - (el.id === 'hero' ? 0 : LABEL_CLEARANCE))
+        Math.max(0, layoutTop(el) - (el.id === 'hero' ? 0 : clearance()))
       );
 
     const settle = () => {
@@ -135,10 +138,10 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
 };
 
 /** Scroll to an element through Lenis when it's active (keeps motion consistent). */
-export const scrollToElement = (el, { offset = -LABEL_CLEARANCE, immediate = false } = {}) => {
+export const scrollToElement = (el, { offset, immediate = false } = {}) => {
   if (!el) return;
   if (window.__lenis) {
-    window.__lenis.scrollTo(el.id === 'hero' ? 0 : el, { offset, immediate, duration: 1.1, easing: easeOutExpo });
+    window.__lenis.scrollTo(el.id === 'hero' ? 0 : el, { offset: offset ?? -clearance(), immediate, duration: 1.1, easing: easeOutExpo });
   } else {
     el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' });
   }

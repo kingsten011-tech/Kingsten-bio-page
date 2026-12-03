@@ -183,7 +183,7 @@ const PremiumShowcase = ({
         <ArrowButton direction="next" onClick={() => go(1)} label={nextLabel} className="xl:hidden flex-shrink-0" />
       </div>
 
-      <div className="flex items-center justify-center gap-3 font-mono text-[11px] text-white/40" aria-live="polite">
+      <div className="showcase-counter flex items-center justify-center gap-3 font-mono text-[11px] text-white/40" aria-live="polite">
         <span className="tabular-nums text-white/70">
           {String(index + 1).padStart(2, '0')} <span className="text-white/30">/ {String(ids.length).padStart(2, '0')}</span>
         </span>

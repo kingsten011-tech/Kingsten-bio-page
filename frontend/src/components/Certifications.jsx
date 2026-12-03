@@ -30,7 +30,7 @@ const Certifications = () => {
       data-testid="certifications-section"
       className="site-section bg-[#0E0E0C]"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {/* Education */}
           <div>

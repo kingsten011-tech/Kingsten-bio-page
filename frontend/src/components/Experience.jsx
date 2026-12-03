@@ -270,25 +270,27 @@ const experiences = [
   },
 ];
 
+// Short lists read better (and take less height) as chips.
+const CHIP_SECTIONS = new Set(['Teams Supported', 'Hiring Geography']);
+
 const ExperiencePanel = ({ exp, sizer = false }) => (
   <ShowcasePanelShell brandId={exp.id} testId={sizer ? undefined : `experience-card-${exp.id}`}>
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-5 lg:gap-6 items-start">
       <div>
         <CompanyIdentityBlock brandId={exp.id} company={exp.company} badge={exp.badge} />
 
-        <p className="font-display font-bold text-base sm:text-lg text-white/85 leading-snug mb-3">
-          {exp.role}
-        </p>
-
-        <div className="font-mono text-[11px] text-white/45 flex flex-wrap items-center gap-3 mb-4">
-          <span>{exp.period}</span>
-          <span className="flex items-center gap-1">
-            <MapPin size={10} />
-            {exp.location}
-          </span>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
+          <p className="font-display font-bold text-base sm:text-lg text-white/85 leading-snug">{exp.role}</p>
+          <div className="font-mono text-[11px] text-white/45 flex flex-wrap items-center gap-3">
+            <span>{exp.period}</span>
+            <span className="flex items-center gap-1">
+              <MapPin size={10} />
+              {exp.location}
+            </span>
+          </div>
         </div>
 
-        <p className="text-sm text-white/70 leading-relaxed mb-5 max-w-2xl">
+        <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-2xl">
           {exp.summary}
         </p>
 
@@ -297,7 +299,12 @@ const ExperiencePanel = ({ exp, sizer = false }) => (
           data-testid={sizer ? undefined : `experience-points-${exp.id}`}
         >
           {exp.sections.map((section) => (
-            <ShowcaseSectionBlock key={section.title} title={section.title} items={section.items} />
+            <ShowcaseSectionBlock
+              key={section.title}
+              title={section.title}
+              items={section.items}
+              chips={CHIP_SECTIONS.has(section.title)}
+            />
           ))}
         </div>
       </div>
@@ -327,9 +334,10 @@ const Experience = () => {
       data-testid="experience-section"
       className="site-section bg-[#0a0a09]"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="02"
+          compact
           label="Experience"
           title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-white/30' }]}
           aside="Use the arrows, your ← → keys, swipe, or tap a logo to explore scope and impact."

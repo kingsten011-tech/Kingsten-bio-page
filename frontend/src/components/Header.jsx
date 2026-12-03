@@ -42,7 +42,7 @@ const Header = ({ scrolled }) => {
       className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none"
     >
       <nav
-        className={`site-nav pointer-events-auto max-w-[1400px] mx-auto flex items-center justify-between gap-4 rounded-full pl-2 pr-2 py-2 transition-all duration-500 ease-out ${
+        className={`site-nav pointer-events-auto max-w-[1680px] mx-auto flex items-center justify-between gap-4 rounded-full pl-2 pr-2 py-2 transition-all duration-500 ease-out ${
           scrolled || mobileMenuOpen ? 'site-nav--floating' : ''
         }`}
       >
@@ -119,7 +119,7 @@ const Header = ({ scrolled }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden pointer-events-auto mt-2 mx-auto max-w-[1400px] rounded-3xl site-nav--floating p-3"
+            className="lg:hidden pointer-events-auto mt-2 mx-auto max-w-[1680px] rounded-3xl site-nav--floating p-3"
           >
             <div className="flex flex-col">
               {navItems.map(({ id, label }, i) => (
