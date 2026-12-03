@@ -175,16 +175,16 @@ const Contact = () => {
       </div>
 
       {/* Oversized marquee */}
-      <div aria-hidden="true" className="relative mt-16 lg:mt-[clamp(24px,6vh,96px)] border-y border-white/5 py-6 lg:py-[clamp(10px,2.4vh,32px)] overflow-hidden">
+      <div aria-hidden="true" className="relative mt-10 lg:mt-[clamp(20px,4vh,48px)] border-y border-white/5 py-3 overflow-hidden">
         <div className="flex w-max animate-marquee-slow">
           {[0, 1, 2].map((k) => (
             <div key={k} className="flex items-center flex-shrink-0">
               {["Let's build great teams", 'AI · Infra · Platform', 'Senior & leadership hiring'].map((t) => (
                 <React.Fragment key={t}>
-                  <span className="marquee-outline font-display font-black text-5xl sm:text-6xl lg:text-[clamp(52px,9vh,88px)] tracking-tight whitespace-nowrap px-6 lg:px-10">
+                  <span className="marquee-outline font-display font-black text-[12px] sm:text-[12px] lg:text-[clamp(12px,1.8vh,17.6px)] tracking-tight whitespace-nowrap px-3 lg:px-4">
                     {t}
                   </span>
-                  <span className="text-[#CFEA6B] text-3xl lg:text-5xl">✦</span>
+                  <span className="text-[#CFEA6B] text-[8px] lg:text-[10px]">✦</span>
                 </React.Fragment>
               ))}
             </div>

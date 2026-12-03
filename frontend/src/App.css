@@ -1052,8 +1052,8 @@ textarea:focus-visible {
 }
 
 .marquee-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  /* Small ticker: solid muted text reads better than an outline at this size */
+  color: rgba(255, 255, 255, 0.32);
   transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
 }
 
@@ -1073,7 +1073,7 @@ textarea:focus-visible {
 
 /* Footer wordmark */
 .footer-wordmark {
-  font-size: clamp(4.5rem, 19vw, 17rem);
+  font-size: clamp(1.35rem, 5.7vw, 5.1rem); /* 30% of the original wordmark */
   line-height: 0.8;
   letter-spacing: -0.05em;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 90%);
