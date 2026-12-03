@@ -1,6 +1,7 @@
 import React from 'react';
 import { GraduationCap, Award } from 'lucide-react';
 import CardGlowBorder from './motion/CardGlowBorder';
+import { SectionHeading } from './motion/Advanced';
 
 const education = [
   {
@@ -33,10 +34,12 @@ const Certifications = () => {
         <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {/* Education */}
           <div>
-            <div className="font-mono text-xs text-black/40 mb-5">// Education</div>
-            <h2 className="font-display font-black text-2xl md:text-3xl lg:text-[40px] leading-[1.05] tracking-tight text-black mb-10">
-              Roots in business &amp; design.
-            </h2>
+            <SectionHeading
+              compact
+              index="06"
+              label="Education"
+              title={[{ text: 'Roots in business' }, { text: '& design.', className: 'text-black/30' }]}
+            />
             <div className="space-y-3">
               {education.map((edu, i) => (
                 <div
@@ -65,10 +68,12 @@ const Certifications = () => {
 
           {/* Certifications */}
           <div>
-            <div className="font-mono text-xs text-black/40 mb-5">// Certifications</div>
-            <h2 className="font-display font-black text-2xl md:text-3xl lg:text-[40px] leading-[1.05] tracking-tight text-black mb-10">
-              Always sharpening.
-            </h2>
+            <SectionHeading
+              compact
+              index="07"
+              label="Certifications"
+              title={[{ text: 'Always' }, { text: 'sharpening.', className: 'text-black/30' }]}
+            />
             <div className="space-y-3">
               {certifications.map((cert, i) => (
                 <div

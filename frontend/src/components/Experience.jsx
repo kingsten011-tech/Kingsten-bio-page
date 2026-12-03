@@ -6,6 +6,7 @@ import ShowcasePanelShell from './motion/ShowcasePanelShell';
 import ShowcaseInsightAside from './showcase/ShowcaseInsightAside';
 import { ShowcaseSectionBlock } from './showcase/ShowcaseSectionGrid';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { SectionHeading } from './motion/Advanced';
 
 const experiences = [
   {
@@ -328,16 +329,12 @@ const Experience = () => {
       className="site-section bg-[#F1EDE3]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="font-mono text-xs text-black/40 mb-4">// Experience</div>
-        <div className="site-section-header flex items-end justify-between flex-wrap gap-4 sm:gap-5">
-          <h2 className="font-display font-black text-[2rem] sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.05] tracking-tight text-black max-w-3xl">
-            Where <span className="italic">I've</span>{' '}
-            <span className="text-black/30">built teams.</span>
-          </h2>
-          <p className="font-mono text-[11px] text-black/40 max-w-xs">
-            Select a company to explore scope and impact.
-          </p>
-        </div>
+        <SectionHeading
+          index="02"
+          label="Experience"
+          title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-black/30' }]}
+          aside="Select a company to explore scope and impact."
+        />
 
         <PremiumShowcase
           activeId={activeId}

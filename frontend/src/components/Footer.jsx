@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Linkedin, ArrowUpRight } from 'lucide-react';
+import { Mail, Linkedin, ArrowUpRight, ArrowUp } from 'lucide-react';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer
       data-testid="site-footer"
-      className="bg-[#0a0a09] text-white border-t border-white/5 py-10"
+      className="relative bg-[#0a0a09] text-white pt-10 pb-8 overflow-hidden"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -46,9 +46,23 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+        <div aria-hidden="true" className="footer-wordmark font-display font-black select-none mt-10 lg:mt-14">
+          kingsten<span className="text-[#CFEA6B]">.</span>
+        </div>
+
+        <div className="mt-6 pt-6 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[11px] text-white/30">// Crafted With Care · {year}</p>
-          <p className="font-mono text-[11px] text-white/30">© Kingsten Jones</p>
+          <div className="flex items-center gap-4">
+            <p className="font-mono text-[11px] text-white/30">© Kingsten Jones</p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="w-9 h-9 rounded-full border border-white/10 text-white/60 hover:text-black hover:bg-[#CFEA6B] hover:border-[#CFEA6B] inline-flex items-center justify-center transition-colors"
+              aria-label="Back to top"
+            >
+              <ArrowUp size={14} />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

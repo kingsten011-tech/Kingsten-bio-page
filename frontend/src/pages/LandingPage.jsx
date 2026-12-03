@@ -13,21 +13,25 @@ import ScrollReveal from '../components/motion/ScrollReveal';
 import AmbientInteraction from '../components/motion/AmbientInteraction';
 import AuroraBackground from '../components/motion/AuroraBackground';
 import SparkProvider from '../components/motion/SparkProvider';
+import { GrainOverlay, ScrollProgress } from '../components/motion/Advanced';
 
 const LandingPage = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <div className="landing-page scroll-flow-page">
+      <ScrollProgress />
       <AuroraBackground />
+      <GrainOverlay />
       <AmbientInteraction />
       <SparkProvider />
       <Header scrolled={scrolled} />

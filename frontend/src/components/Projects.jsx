@@ -3,6 +3,7 @@ import CompanyLogo from './CompanyLogo';
 import CardGlowBorder from './motion/CardGlowBorder';
 import FocusCard from './motion/FocusCard';
 import { brandGlowStyle } from '../lib/brandTokens';
+import { SectionHeading } from './motion/Advanced';
 
 const FeatureProject = () => (
   <div
@@ -137,15 +138,12 @@ const Projects = () => {
       className="site-section bg-[#F7F4EA]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="font-mono text-xs text-black/40 mb-4">// Notable Projects</div>
-        <div className="site-section-header flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-5">
-          <h2 className="font-display font-black text-[2rem] sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.05] tracking-tight text-black max-w-2xl">
-            Built, not just billed.
-          </h2>
-          <p className="font-mono text-[11px] text-black/40 max-w-sm leading-relaxed">
-            Initiatives that went beyond filling roles — founding teams, internal tooling, and process design.
-          </p>
-        </div>
+        <SectionHeading
+          index="03"
+          label="Notable Projects"
+          title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-black/30' }]}
+          aside="Initiatives that went beyond filling roles — founding teams, internal tooling, and process design."
+        />
 
         <FocusCard index={0}>
           <FeatureProject />

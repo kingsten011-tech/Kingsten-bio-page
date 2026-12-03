@@ -40,7 +40,7 @@ const CompanyLogo = ({ id, size = 'md', className = '', watermark = false }) => 
     case 'atlassian':
       logo = (
         <img
-          src="https://cdn.simpleicons.org/atlassian/0052CC"
+          src="/images/atlassian.svg"
           alt={decorAlt ?? 'Atlassian'}
           className={`${h} ${square} ${fitCls} ${className}`}
           loading="lazy"
@@ -51,7 +51,7 @@ const CompanyLogo = ({ id, size = 'md', className = '', watermark = false }) => 
     case 'postman':
       logo = (
         <img
-          src="https://cdn.simpleicons.org/postman/FF6C37"
+          src="/images/postman.svg"
           alt={decorAlt ?? 'Postman'}
           className={`${h} ${square} ${fitCls} ${className}`}
           loading="lazy"

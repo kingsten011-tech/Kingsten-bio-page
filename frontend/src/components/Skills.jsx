@@ -1,6 +1,7 @@
 import React from 'react';
 import { Terminal, Wrench, Heart } from 'lucide-react';
 import CardGlowBorder from './motion/CardGlowBorder';
+import { SectionHeading } from './motion/Advanced';
 
 const columns = [
   {
@@ -53,10 +54,11 @@ const Skills = () => {
       className="site-section bg-[#F1EDE3]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="font-mono text-xs text-black/40 mb-4">// Skills</div>
-        <h2 className="font-display font-black text-[2rem] sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.05] tracking-tight text-black mb-6 lg:mb-8">
-          The recruiting stack.
-        </h2>
+        <SectionHeading
+          index="05"
+          label="Skills"
+          title={[{ text: 'The recruiting' }, { text: 'stack.', className: 'text-black/30' }]}
+        />
 
         <div className="grid md:grid-cols-3 gap-4 lg:gap-5">
           {columns.map(({ id, label, Icon, items }) => (
