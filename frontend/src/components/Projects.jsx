@@ -1,166 +1,170 @@
 import React from 'react';
-import CompanyLogo from './CompanyLogo';
 import CardGlowBorder from './motion/CardGlowBorder';
 import FocusCard from './motion/FocusCard';
 import { brandGlowStyle } from '../lib/brandTokens';
+import { SectionHeading } from './motion/Advanced';
+import HoverTileGrid from './cards/HoverTileGrid';
 
-const FeatureProject = () => (
+const IN_PROGRESS = [
+  {
+    id: 'recruiter-canvas',
+    tag: 'BUILDING',
+    title: 'Recruiter Canvas',
+    body:
+      'A unified recruiting app joining ATS, scheduling and reporting, so recruiters spend less time on manual work and get clearer pipeline visibility.',
+    chips: ['Pipeline visibility', 'Faster hiring', 'Recruiter productivity'],
+  },
+  {
+    id: 'data-platform',
+    tag: 'SUPER NICHE',
+    title: 'Data Platform Principal Hiring',
+    body:
+      'Hiring Senior and Principal engineers to build and architect a unified, real-time analytics platform from scratch: petabyte-scale distributed ingestion (Flink) and real-time MPP/OLAP query engines (StarRocks / Trino), from ground zero.',
+    chips: ['Senior / Principal', 'Flink', 'StarRocks · Trino', 'Petabyte scale'],
+  },
+  {
+    id: 'fde',
+    tag: 'NEW TEAM',
+    title: 'Forward Deployed Engineer Hiring',
+    body:
+      'Hiring Principal Forward Deployed Engineers at Atlassian who will be at the forefront of applied AI, working directly with customers and cross-functional teams to deliver AI-powered solutions. A new team being hired and scaled.',
+    chips: ['Principal FDE', 'Applied AI', 'Customer-facing'],
+  },
+];
+
+const InProgressCard = ({ item }) => (
   <div
-    data-testid="featured-project"
-    className="premium-card-dark ambient-surface-dark spark-interactive bg-[#0E0E0C] text-white rounded-2xl site-card-pad lg:px-8 mb-4 relative overflow-hidden"
+    data-testid={`in-progress-${item.id}`}
+    className="premium-card-dark ambient-surface-dark spark-interactive h-full bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl p-5 lg:p-[clamp(14px,2vh,20px)] relative overflow-hidden flex flex-col"
     style={brandGlowStyle('atlassian')}
   >
     <CardGlowBorder dark brand />
-    <div className="relative z-[1] max-w-3xl">
-      <div className="flex items-center gap-3 mb-4 flex-wrap">
-        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#FFD56B] text-black font-mono text-[10px] font-bold tracking-wider">
-          IN PROGRESS
+    <div className="relative z-[1] flex flex-col flex-1">
+      <div className="flex items-start justify-between gap-3 mb-2">
+        <h3 className="font-display font-black text-xl lg:text-[clamp(17px,2.4vh,21px)] tracking-tight leading-tight">{item.title}</h3>
+        <span className="flex-shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFD56B] text-black font-mono text-[9.5px] font-bold tracking-wider">
+          <span className="in-progress-dot w-1.5 h-1.5 rounded-full bg-black" />
+          {item.tag}
         </span>
-        <CompanyLogo id="atlassian" size="sm" />
       </div>
-      <h3 className="font-display font-black text-2xl lg:text-[34px] mb-3 tracking-tight leading-tight">
-        Recruiter Canvas
-      </h3>
-      <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-2xl">
-        Building a unified recruiting application integrating ATS, scheduling, and reporting systems —
-        reducing manual effort, improving recruiter efficiency, and accelerating hiring through better
-        pipeline visibility and analytics. A more complex evolution of existing recruiter cockpits.
-      </p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        {['Pipeline visibility', 'Faster hiring', 'Recruiter productivity'].map((p, i) => (
+      <p className="text-[13px] lg:text-[clamp(11.5px,1.55vh,13px)] text-white/70 leading-relaxed mb-3">{item.body}</p>
+      <div className="in-progress-chips flex flex-wrap gap-1.5 mt-auto">
+        {item.chips.map((c) => (
           <span
-            key={i}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-[#CFEA6B]/30 bg-[#CFEA6B]/5 font-mono text-[10px] text-[#CFEA6B]"
+            key={c}
+            className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#CFEA6B]/30 bg-[#CFEA6B]/5 font-mono text-[10px] text-[#CFEA6B]"
           >
-            → {p}
+            {c}
           </span>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-3">
-        {['#ats-integration', '#scheduling', '#analytics'].map((tag, i) => (
-          <span key={i} className="font-mono text-[11px] text-white/40">{tag}</span>
         ))}
       </div>
     </div>
   </div>
 );
 
-const ProjectCard = ({ project }) => (
-  <div
-    data-testid={`project-${project.id}`}
-    className="premium-card ambient-surface spark-interactive bg-white rounded-2xl site-card-pad border border-black/5 hover:border-black/15 flex flex-col relative overflow-hidden touch-manipulation"
-    style={brandGlowStyle(project.companyId)}
-  >
-    <CardGlowBorder brand />
-    <div className="relative z-[1] flex flex-col">
-      <div className="flex items-center gap-3 mb-3">
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[10px] font-bold tracking-wider ${project.statusColor}`}>
-          {project.status}
-        </span>
-        <CompanyLogo id={project.companyId} size="sm" />
-      </div>
-      <h3 className="font-display font-black text-lg lg:text-xl leading-tight tracking-tight text-black mb-2">
-        {project.title}
-      </h3>
-      <p className="text-[13px] text-black/70 leading-snug mb-4">{project.description}</p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        {project.bullets.map((b, i) => (
-          <span
-            key={i}
-            className="inline-flex items-center px-3 py-1.5 rounded-md bg-black/[0.04] border border-black/5 font-mono text-[10px] text-black/70"
-          >
-            → {b}
-          </span>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-3">
-        {project.tags.map((t, i) => (
-          <span key={i} className="font-mono text-[10px] text-black/35">{t}</span>
-        ))}
-      </div>
-    </div>
+const SubLabel = ({ children, live = false }) => (
+  <div className="flex items-center gap-2.5 mb-3 lg:mb-[clamp(6px,1.2vh,12px)] font-mono text-[10.5px] uppercase tracking-[0.18em] text-white/50">
+    <span className={`w-1.5 h-1.5 rounded-full ${live ? 'in-progress-dot bg-[#FFD56B]' : 'bg-[#CFEA6B]'}`} />
+    {children}
   </div>
 );
 
 const projects = [
   {
     id: 'postbot',
-    status: 'SHIPPED',
-    statusColor: 'bg-[#D4F1B5] text-[#3b6308]',
-    company: 'Postman',
+    label: 'SHIPPED',
     companyId: 'postman',
-    title: 'Postbot AI — Founding Team',
-    description: 'Built the founding engineering team for Postbot AI alongside co-founder Abhijit Kane. The product is now projected to drive $2M+ ARR.',
-    bullets: ['$2M+ ARR projection', 'First AI Applied Engineer', 'GA-ready org'],
-    tags: ['#ai-ml', '#founding-hiring', '#leadership'],
+    title: 'Founding hires for Postbot AI',
+    description:
+      'Shaped the roles, interview process and engineering bar with co-founder Abhijit Kane, and hired Postman\'s first AI Applied Engineer.',
+    metric: '$2M+ projected ARR',
   },
   {
     id: 'performance',
-    status: 'GA 2025',
-    statusColor: 'bg-[#E0DAFB] text-[#4a3da7]',
-    company: 'Postman',
+    label: 'LAUNCHED',
     companyId: 'postman',
-    title: 'Performance Testing — Founding Team',
-    description: "Recruited the founding engineering org for Postman's Performance Testing product, slated for general availability in 2025.",
-    bullets: ['GA-ready team', 'Cross-functional hires'],
-    tags: ['#performance', '#backend', '#founding-hiring'],
+    title: 'Staffing the Performance Testing launch',
+    description:
+      'Studied competing products to find engineers who had already built testing and developer-infra tools, then hired the founding org for GA.',
+    metric: '30+ hires · TAT < 40 days',
+  },
+  {
+    id: 'knowledge-base',
+    label: 'ADOPTED',
+    companyId: 'postman',
+    title: 'Talent intelligence hub for leaders',
+    description:
+      'Built repos on talent, market, compensation and product-company complexity so leadership could spot the best people faster.',
+    metric: 'Used by the leadership team',
+  },
+  {
+    id: 'blr-build',
+    label: 'LED',
+    companyId: 'thetradedesk',
+    title: 'Hiring the India eng team from zero',
+    description:
+      'Built the first India tech team with the Director of Eng APAC, from interns to Principal engineers, and shaped the employer story to attract them.',
+    metric: '~70% source → offer',
   },
   {
     id: 'apac',
-    status: 'ADOPTED',
-    statusColor: 'bg-[#CFE9F5] text-[#1f5778]',
-    company: 'The Trade Desk',
+    label: 'ADOPTED',
     companyId: 'thetradedesk',
-    title: 'APAC Hiring Playbook',
-    description: 'Designed APAC hiring strategy — interviewer calibration, candidate prep docs, unified hiring process, onboarding flow — used across Singapore, Australia & India.',
-    bullets: ['~70% source→offer PTR', 'DEI-first pipeline', 'Cross-region adoption'],
-    tags: ['#process-design', '#calibration', '#dei'],
+    title: 'One hiring process across APAC',
+    description:
+      'Unified hiring process, candidate prep docs, interviewer calibration, onboarding flow and comp benchmarks for leadership.',
+    metric: 'Used across SG · AU · IN',
   },
   {
-    id: 'insights',
-    status: 'CONTRIBUTOR',
-    statusColor: 'bg-[#F8D2E2] text-[#9b2c5e]',
-    company: 'Google',
+    id: 'rpo-team',
+    label: 'LED',
+    companyId: 'thetradedesk',
+    title: 'Leading an RPO sourcing pod',
+    description: 'Led and upskilled a 4-person sourcing team for more submissions and offers, with diversity built into sourcing.',
+    metric: '35–45% diverse pipeline',
+  },
+  {
+    id: 'sourcing-jams',
+    label: 'LED',
     companyId: 'google',
-    title: 'Talent Insights',
-    description: 'Contributed to a cross-team initiative analyzing decline patterns — decoding the why and where of candidate drop-offs to improve funnel quality.',
-    bullets: ['Decline RCA', 'Funnel quality', 'Leadership reporting'],
-    tags: ['#analytics', '#funnel', '#strategy'],
+    title: 'Sourcing jams & sourcer enablement',
+    description: 'Ran sourcing jams to build pipeline together and buddied new sourcers to ramp them faster as onboarding champ.',
+    metric: '50+ SWE closes · promoted in 1 yr',
+  },
+  {
+    id: 'social-sourcing',
+    label: 'ADOPTED',
+    companyId: 'thoughtworks',
+    title: 'Social sourcing curriculum',
+    description: 'Built training modules for sourcing on social platforms, plus data-driven approaches to close niche roles.',
+    metric: 'Team-wide playbook',
   },
 ];
 
-const Projects = () => {
-  return (
-    <section
-      id="projects"
-      data-testid="projects-section"
-      className="site-section bg-[#F7F4EA]"
-    >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="font-mono text-xs text-black/40 mb-4">// Notable Projects</div>
-        <div className="site-section-header flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-5">
-          <h2 className="font-display font-black text-[2rem] sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.05] tracking-tight text-black max-w-2xl">
-            Built, not just billed.
-          </h2>
-          <p className="font-mono text-[11px] text-black/40 max-w-sm leading-relaxed">
-            Initiatives that went beyond filling roles — founding teams, internal tooling, and process design.
-          </p>
-        </div>
+const Projects = () => (
+  <section id="projects" data-testid="projects-section" className="site-section panel-fill bg-[#0E0E0C]">
+    <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
+      <SectionHeading
+        index="03"
+        compact
+        label="Notable Projects"
+        title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-white/30' }]}
+        aside="What I'm building now, plus teams, tools and playbooks already shipped. Hover or tap a tile to magnify it."
+      />
 
-        <FocusCard index={0}>
-          <FeatureProject />
-        </FocusCard>
-
-        <div className="grid md:grid-cols-2 gap-3 lg:gap-4 items-start">
-          {projects.map((p, index) => (
-            <FocusCard key={p.id} index={index + 1}>
-              <ProjectCard project={p} />
-            </FocusCard>
-          ))}
-        </div>
+      <SubLabel live>Live searches &amp; builds at Atlassian</SubLabel>
+      <div className="grid md:grid-cols-3 gap-3 mb-8 lg:mb-[clamp(14px,2.6vh,40px)]" data-testid="featured-project">
+        {IN_PROGRESS.map((item, i) => (
+          <FocusCard key={item.id} index={i} className="h-full">
+            <InProgressCard item={item} />
+          </FocusCard>
+        ))}
       </div>
-    </section>
-  );
-};
+
+      <SubLabel>Delivered hiring programs</SubLabel>
+      <HoverTileGrid items={projects} testIdPrefix="project" fill />
+    </div>
+  </section>
+);
 
 export default Projects;

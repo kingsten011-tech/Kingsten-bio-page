@@ -6,6 +6,7 @@ import ShowcasePanelShell from './motion/ShowcasePanelShell';
 import ShowcaseInsightAside from './showcase/ShowcaseInsightAside';
 import { ShowcaseSectionBlock } from './showcase/ShowcaseSectionGrid';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { SectionHeading } from './motion/Advanced';
 
 const experiences = [
   {
@@ -269,34 +270,41 @@ const experiences = [
   },
 ];
 
-const ExperiencePanel = ({ exp }) => (
-  <ShowcasePanelShell brandId={exp.id} testId={`experience-card-${exp.id}`}>
+// Short lists read better (and take less height) as chips.
+const CHIP_SECTIONS = new Set(['Teams Supported', 'Hiring Geography']);
+
+const ExperiencePanel = ({ exp, sizer = false }) => (
+  <ShowcasePanelShell brandId={exp.id} testId={sizer ? undefined : `experience-card-${exp.id}`}>
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-5 lg:gap-6 items-start">
       <div>
         <CompanyIdentityBlock brandId={exp.id} company={exp.company} badge={exp.badge} />
 
-        <p className="font-display font-bold text-base sm:text-lg text-black/85 leading-snug mb-3">
-          {exp.role}
-        </p>
-
-        <div className="font-mono text-[11px] text-black/40 flex flex-wrap items-center gap-3 mb-4">
-          <span>{exp.period}</span>
-          <span className="flex items-center gap-1">
-            <MapPin size={10} />
-            {exp.location}
-          </span>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
+          <p className="font-display font-bold text-base sm:text-lg text-white/85 leading-snug">{exp.role}</p>
+          <div className="font-mono text-[11px] text-white/45 flex flex-wrap items-center gap-3">
+            <span>{exp.period}</span>
+            <span className="flex items-center gap-1">
+              <MapPin size={10} />
+              {exp.location}
+            </span>
+          </div>
         </div>
 
-        <p className="text-sm text-black/70 leading-relaxed mb-5 max-w-2xl">
+        <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-2xl">
           {exp.summary}
         </p>
 
         <div
           className="grid sm:grid-cols-2 gap-2.5 lg:gap-3"
-          data-testid={`experience-points-${exp.id}`}
+          data-testid={sizer ? undefined : `experience-points-${exp.id}`}
         >
           {exp.sections.map((section) => (
-            <ShowcaseSectionBlock key={section.title} title={section.title} items={section.items} />
+            <ShowcaseSectionBlock
+              key={section.title}
+              title={section.title}
+              items={section.items}
+              chips={CHIP_SECTIONS.has(section.title)}
+            />
           ))}
         </div>
       </div>
@@ -309,7 +317,6 @@ const ExperiencePanel = ({ exp }) => (
 const Experience = () => {
   const [activeId, setActiveId] = useState('atlassian');
   const reducedMotion = usePrefersReducedMotion();
-  const activeExp = experiences.find((e) => e.id === activeId) ?? experiences[0];
 
   const selectorItems = useMemo(
     () =>
@@ -325,32 +332,29 @@ const Experience = () => {
     <section
       id="experience"
       data-testid="experience-section"
-      className="site-section bg-[#F1EDE3]"
+      className="site-section bg-[#0a0a09]"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <div className="font-mono text-xs text-black/40 mb-4">// Experience</div>
-        <div className="site-section-header flex items-end justify-between flex-wrap gap-4 sm:gap-5">
-          <h2 className="font-display font-black text-[2rem] sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.05] tracking-tight text-black max-w-3xl">
-            Where <span className="italic">I've</span>{' '}
-            <span className="text-black/30">built teams.</span>
-          </h2>
-          <p className="font-mono text-[11px] text-black/40 max-w-xs">
-            Select a company to explore scope and impact.
-          </p>
-        </div>
+      <div className="max-w-[1680px] mx-auto px-5 sm:px-6 lg:px-10">
+        <SectionHeading
+          index="02"
+          compact
+          label="Experience"
+          title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-white/30' }]}
+          aside="Use the arrows, your ← → keys, swipe, or tap a logo to explore scope and impact."
+        />
 
         <PremiumShowcase
           activeId={activeId}
           onSelect={setActiveId}
-          activeBrandId={activeExp.id}
           selectorItems={selectorItems}
+          renderPanel={(id, { sizer }) => (
+            <ExperiencePanel exp={experiences.find((e) => e.id === id) ?? experiences[0]} sizer={sizer} />
+          )}
           reducedMotion={reducedMotion}
           selectorTestIdPrefix="experience-selector"
           selectorAriaLabel="Select company"
           panelTestId="experience-showcase-panel"
-        >
-          <ExperiencePanel exp={activeExp} />
-        </PremiumShowcase>
+        />
       </div>
     </section>
   );

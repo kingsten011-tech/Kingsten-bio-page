@@ -15,7 +15,7 @@ const ScrollReveal = ({ children, delay = 0, className = '', y = 14 }) => {
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.06, margin: '0px 0px -3% 0px' }}
+      viewport={{ once: false, amount: 0.06, margin: '0px 0px -3% 0px' }}
       transition={revealTransition(false, delay / 1000)}
       style={{ willChange: 'transform, opacity' }}
     >
@@ -37,7 +37,7 @@ export const ScrollFlowSection = ({ children, className = '', delay = 0 }) => {
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.04, margin: '0px 0px -2% 0px' }}
+      viewport={{ once: false, amount: 0.04, margin: '0px 0px -2% 0px' }}
       transition={{ duration: 0.52, ease: MOTION_EASE, delay: delay / 1000 }}
     >
       {children}

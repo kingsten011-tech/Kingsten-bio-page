@@ -11,11 +11,11 @@ const ShowcasePanelShell = ({ brandId, testId, children }) => {
   return (
     <article
       data-testid={testId}
-      className="premium-card ambient-surface spark-interactive relative z-[1] w-full rounded-3xl border border-black/5 overflow-hidden shadow-lg shadow-black/[0.04]"
+      className="premium-card ambient-surface spark-interactive relative z-[1] w-full h-full rounded-3xl border border-white/10 overflow-hidden shadow-lg shadow-black/40"
       style={{
         ...brandGlowStyle(brandId),
-        background: `linear-gradient(148deg, ${brand.glow} 0%, rgba(255,255,255,0.92) 38%, #ffffff 72%)`,
-        boxShadow: `0 12px 40px -16px rgba(10,10,9,0.08), 0 0 0 1px ${brand.color}20, 0 0 40px -12px ${brand.neonBloom}, 0 0 64px -18px ${brand.glow}, 0 0 88px -28px rgba(167, 139, 250, 0.06), inset 0 1px 0 rgba(255,255,255,0.75)`,
+        background: `linear-gradient(148deg, ${brand.glow} 0%, rgba(22,22,20,0.96) 38%, #121210 72%)`,
+        boxShadow: `0 24px 60px -24px rgba(0,0,0,0.6), 0 0 0 1px ${brand.color}20, 0 0 40px -12px ${brand.neonBloom}, 0 0 64px -18px ${brand.glow}, 0 0 88px -28px rgba(207, 234, 107, 0.06), inset 0 1px 0 rgba(255,255,255,0.06)`,
       }}
     >
       <CardGlowBorder brand active style={borderStyle} />
