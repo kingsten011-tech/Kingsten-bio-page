@@ -18,7 +18,7 @@ const IN_PROGRESS = [
   {
     id: 'data-platform',
     tag: 'SUPER NICHE',
-    title: 'Data Platform Hiring',
+    title: 'Data Platform Principal Search',
     body:
       'Hiring Senior and Principal engineers to build and architect a unified, real-time analytics platform from scratch: petabyte-scale distributed ingestion (Flink) and real-time MPP/OLAP query engines (StarRocks / Trino), from ground zero.',
     chips: ['Senior / Principal', 'Flink', 'StarRocks · Trino', 'Petabyte scale'],
@@ -26,7 +26,7 @@ const IN_PROGRESS = [
   {
     id: 'fde',
     tag: 'NEW TEAM',
-    title: 'Forward Deployed Engineers',
+    title: 'Forward Deployed Engineer Hiring',
     body:
       'Hiring Principal Forward Deployed Engineers at Atlassian who will be at the forefront of applied AI, working directly with customers and cross-functional teams to deliver AI-powered solutions. A new team being hired and scaled.',
     chips: ['Principal FDE', 'Applied AI', 'Customer-facing'],
@@ -76,7 +76,7 @@ const projects = [
     id: 'postbot',
     label: 'SHIPPED',
     companyId: 'postman',
-    title: 'Postbot AI founding team',
+    title: 'Founding hires for Postbot AI',
     description:
       'Shaped the roles, interview process and engineering bar with co-founder Abhijit Kane, and hired Postman\'s first AI Applied Engineer.',
     metric: '$2M+ projected ARR',
@@ -85,7 +85,7 @@ const projects = [
     id: 'performance',
     label: 'LAUNCHED',
     companyId: 'postman',
-    title: 'Performance Testing founding team',
+    title: 'Staffing the Performance Testing launch',
     description:
       'Studied competing products to find engineers who had already built testing and developer-infra tools, then hired the founding org for GA.',
     metric: '30+ hires · TAT < 40 days',
@@ -94,7 +94,7 @@ const projects = [
     id: 'knowledge-base',
     label: 'ADOPTED',
     companyId: 'postman',
-    title: 'Talent knowledge base',
+    title: 'Talent intelligence hub for leaders',
     description:
       'Built repos on talent, market, compensation and product-company complexity so leadership could spot the best people faster.',
     metric: 'Used by the leadership team',
@@ -103,7 +103,7 @@ const projects = [
     id: 'blr-build',
     label: 'LED',
     companyId: 'thetradedesk',
-    title: 'Bangalore hub from zero',
+    title: 'Hiring the India eng team from zero',
     description:
       'Built the first India tech team with the Director of Eng APAC, from interns to Principal engineers, and shaped the employer story to attract them.',
     metric: '~70% source → offer',
@@ -112,7 +112,7 @@ const projects = [
     id: 'apac',
     label: 'ADOPTED',
     companyId: 'thetradedesk',
-    title: 'APAC hiring playbook',
+    title: 'One hiring process across APAC',
     description:
       'Unified hiring process, candidate prep docs, interviewer calibration, onboarding flow and comp benchmarks for leadership.',
     metric: 'Used across SG · AU · IN',
@@ -121,7 +121,7 @@ const projects = [
     id: 'rpo-team',
     label: 'LED',
     companyId: 'thetradedesk',
-    title: 'RPO pod & DEI pipeline',
+    title: 'Leading an RPO sourcing pod',
     description: 'Led and upskilled a 4-person sourcing team for more submissions and offers, with diversity built into sourcing.',
     metric: '35–45% diverse pipeline',
   },
@@ -129,7 +129,7 @@ const projects = [
     id: 'sourcing-jams',
     label: 'LED',
     companyId: 'google',
-    title: 'Sourcing jams & onboarding',
+    title: 'Sourcing jams & sourcer enablement',
     description: 'Ran sourcing jams to build pipeline together and buddied new sourcers to ramp them faster as onboarding champ.',
     metric: '50+ SWE closes · promoted in 1 yr',
   },
@@ -137,7 +137,7 @@ const projects = [
     id: 'social-sourcing',
     label: 'ADOPTED',
     companyId: 'thoughtworks',
-    title: 'Social sourcing training',
+    title: 'Social sourcing curriculum',
     description: 'Built training modules for sourcing on social platforms, plus data-driven approaches to close niche roles.',
     metric: 'Team-wide playbook',
   },
@@ -153,7 +153,7 @@ const Projects = () => (
         aside="What I'm building now, plus teams, tools and playbooks already shipped. Hover or tap a tile to magnify it."
       />
 
-      <SubLabel live>In progress · Atlassian</SubLabel>
+      <SubLabel live>Live searches &amp; builds · Atlassian</SubLabel>
       <div className="grid md:grid-cols-3 gap-3 mb-8 lg:mb-10" data-testid="featured-project">
         {IN_PROGRESS.map((item, i) => (
           <FocusCard key={item.id} index={i} className="h-full">
@@ -162,7 +162,7 @@ const Projects = () => (
         ))}
       </div>
 
-      <SubLabel>Shipped &amp; adopted</SubLabel>
+      <SubLabel>Delivered hiring programs</SubLabel>
       <HoverTileGrid items={projects} testIdPrefix="project" />
     </div>
   </section>

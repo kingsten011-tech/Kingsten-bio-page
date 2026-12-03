@@ -21,7 +21,7 @@ export const LABEL_STYLES = {
 };
 
 // Layout tuning
-const ROW_BASE = { 2: 220, 3: 220, 4: 225 }; // default px per row at rest, by column count
+const ROW_BASE = { 2: 230, 3: 238, 4: 238 }; // default px per row at rest, by column count
 const ACTIVE_ROW = 2; // fr weight of the hovered row
 const IDLE_ROW = 0.8; // fr weight of the other rows while one is hovered
 const ACTIVE_COL = 2.6; // flex-grow of the hovered tile
