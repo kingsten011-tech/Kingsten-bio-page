@@ -1,34 +1,94 @@
 import React from 'react';
-import CaseStudyCard from './cards/CaseStudyCard';
-import FocusCard from './motion/FocusCard';
-import { caseStudies } from '../data/caseStudies';
+import HoverTileGrid from './cards/HoverTileGrid';
 import { SectionHeading } from './motion/Advanced';
 
-const CaseStudies = () => {
-  return (
-    <section
-      id="case-studies"
-      data-testid="case-studies-section"
-      className="site-section bg-[#0E0E0C]"
-    >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
-        <SectionHeading
-          index="04"
-          label="Problems Solved"
-          title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-white/30' }]}
-          aside="Hard hiring problems, how I approached them, and what changed."
-        />
+const problems = [
+  {
+    id: 'search-role',
+    label: 'NICHE',
+    companyId: 'atlassian',
+    title: 'Aging Search infra role',
+    problem: 'A critical Search role had been open too long, with very few search and relevance engineers in the market.',
+    approach: 'Mapped the market for search and distributed-systems engineers and headhunted the strongest fits directly.',
+    metric: 'Closed in 2 weeks',
+  },
+  {
+    id: 'ml-security',
+    label: 'NEW ROLE',
+    companyId: 'atlassian',
+    title: 'First ML Security Engineer',
+    problem: 'A brand-new role sitting between ML and product security, with no past hires to benchmark against.',
+    approach: 'Defined the profile with the team, mapped where that overlap exists, and ran targeted outreach.',
+    metric: 'First hire for the role',
+  },
+  {
+    id: 'niche-volume',
+    label: 'SCALE',
+    companyId: 'atlassian',
+    title: 'Niche roles on tight timelines',
+    problem: 'Many senior ML, Search and Security roles needed filling at once, across P50 to M70 levels.',
+    approach: 'Prioritised critical roles with leadership and used PTR and time-to-fill data to steer the work.',
+    metric: '170% of Q2 & Q3 targets',
+  },
+  {
+    id: 'lean-loop',
+    label: 'PROCESS',
+    companyId: 'postman',
+    title: 'Slow, leaky interview funnel',
+    problem: 'It took 15 interviews to make one hire, which slowed hiring and wore out interviewers.',
+    approach: 'Wrote rubrics and interview guidelines for each engineering level and ran interviewer calibration and training.',
+    metric: 'PTR 15:1 → 8:1',
+  },
+  {
+    id: 'acceptance',
+    label: 'CLOSING',
+    companyId: 'postman',
+    title: 'Offers that actually land',
+    problem: 'Senior engineers were weighing competing offers in a fast-moving market.',
+    approach: 'Gave leadership comp and market insights early, and RCAs on acceptance and decline ratios.',
+    metric: '>95% accept · >90% join',
+  },
+  {
+    id: 'apac-design',
+    label: 'LEADERSHIP',
+    companyId: 'thetradedesk',
+    title: 'Design leaders in new markets',
+    problem: 'Needed a Head of Product Design and a Principal Designer in Singapore and Australia, far from the core team.',
+    approach: 'Gave regional hiring managers market insights and the talent picture, and ran each search end to end.',
+    metric: "One of APAC's largest UX roles",
+  },
+  {
+    id: 'declines',
+    label: 'CLOSING',
+    companyId: 'google',
+    title: 'Losing candidates at offer',
+    problem: 'Offer declines across India were handled ad hoc, and nobody tracked why they happened.',
+    approach: 'Became the single point of contact for every India decline, and joined the talent insights project on decline causes.',
+    metric: 'Every India decline handled 360°',
+  },
+  {
+    id: 'oracle-sourcing',
+    label: 'SOURCING',
+    companyId: 'oracle',
+    title: 'Hard-to-find cloud talent',
+    problem: 'OCI, Linux, MySQL and ODA teams needed specialists who rarely answer job posts.',
+    approach: 'Advanced Boolean and X-Ray searches (slicing with NOT), team mapping, plus pool and CTC research for HMs.',
+    metric: 'Passive pipelines across 6+ orgs',
+  },
+];
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4 items-start">
-          {caseStudies.map((study, index) => (
-            <FocusCard key={study.id} index={index}>
-              <CaseStudyCard study={study} />
-            </FocusCard>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const CaseStudies = () => (
+  <section id="case-studies" data-testid="case-studies-section" className="site-section bg-[#0E0E0C]">
+    <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
+      <SectionHeading
+        index="04"
+        label="Problems Solved"
+        title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-white/30' }]}
+        aside="Hard hiring problems, what I did, and the result. Hover or tap a tile to read more."
+      />
+      <HoverTileGrid items={problems} testIdPrefix="case-study" />
+    </div>
+  </section>
+);
 
 export default CaseStudies;
