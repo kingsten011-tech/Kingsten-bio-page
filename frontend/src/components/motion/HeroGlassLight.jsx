@@ -1,41 +1,53 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useMotionCapabilities } from '../../hooks/useMotionCapabilities';
 
 const lerp = (start, end, amount) => start + (end - start) * amount;
 
+const gradient = (x, y) => `
+  radial-gradient(ellipse 50% 42% at ${x}% ${y}%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    transparent 70%),
+  radial-gradient(ellipse 38% 32% at ${x + 3}% ${y - 5}%,
+    rgba(203, 213, 225, 0.03) 0%,
+    transparent 58%)`;
+
+/**
+ * Soft light that follows the pointer across the hero. Writes straight to the
+ * element's style (no React re-renders) and only animates while the pointer
+ * moves, so it costs nothing while you scroll or read.
+ */
 const HeroGlassLight = () => {
   const { heroGlass } = useMotionCapabilities();
-  const sectionRef = useRef(null);
-  const target = useRef({ x: 50, y: 40 });
-  const current = useRef({ x: 50, y: 40 });
-  const [render, setRender] = useState({ x: 50, y: 40 });
+  const ref = useRef(null);
 
   useEffect(() => {
-    if (!heroGlass) return undefined;
-
-    const section = sectionRef.current?.closest('#hero');
+    const el = ref.current;
+    if (!heroGlass || !el) return undefined;
+    const section = el.closest('#hero');
     if (!section) return undefined;
 
+    const target = { x: 50, y: 40 };
+    const current = { x: 50, y: 40 };
     let frame = 0;
+
+    const tick = () => {
+      current.x = lerp(current.x, target.x, 0.08);
+      current.y = lerp(current.y, target.y, 0.08);
+      el.style.background = gradient(current.x, current.y);
+      const settled = Math.abs(current.x - target.x) < 0.05 && Math.abs(current.y - target.y) < 0.05;
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
 
     const onMove = (event) => {
       const rect = section.getBoundingClientRect();
-      target.current = {
-        x: ((event.clientX - rect.left) / rect.width) * 100,
-        y: ((event.clientY - rect.top) / rect.height) * 100,
-      };
+      target.x = ((event.clientX - rect.left) / rect.width) * 100;
+      target.y = ((event.clientY - rect.top) / rect.height) * 100;
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
-    const tick = () => {
-      current.current.x = lerp(current.current.x, target.current.x, 0.08);
-      current.current.y = lerp(current.current.y, target.current.y, 0.08);
-      setRender({ x: current.current.x, y: current.current.y });
-      frame = requestAnimationFrame(tick);
-    };
-
+    el.style.background = gradient(current.x, current.y);
     section.addEventListener('mousemove', onMove, { passive: true });
-    frame = requestAnimationFrame(tick);
-
     return () => {
       section.removeEventListener('mousemove', onMove);
       cancelAnimationFrame(frame);
@@ -46,20 +58,9 @@ const HeroGlassLight = () => {
 
   return (
     <div
-      ref={sectionRef}
+      ref={ref}
       aria-hidden="true"
       className="hero-glass-light pointer-events-none absolute inset-0 z-[1]"
-      style={{
-        background: `
-          radial-gradient(ellipse 50% 42% at ${render.x}% ${render.y}%,
-            rgba(255, 255, 255, 0.08) 0%,
-            rgba(255, 255, 255, 0.02) 38%,
-            transparent 70%),
-          radial-gradient(ellipse 38% 32% at ${render.x + 3}% ${render.y - 5}%,
-            rgba(203, 213, 225, 0.03) 0%,
-            transparent 58%)
-        `,
-      }}
     />
   );
 };

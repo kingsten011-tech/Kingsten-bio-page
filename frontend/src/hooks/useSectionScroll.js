@@ -38,7 +38,7 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
     if (coarse.matches || reduced.matches) return undefined;
 
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.13, // follows the hand closely while staying smooth
       wheelMultiplier: 1,
       smoothWheel: true,
       syncTouch: false,

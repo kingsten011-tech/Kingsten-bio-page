@@ -12,7 +12,6 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ScrollReveal from '../components/motion/ScrollReveal';
 import AmbientInteraction from '../components/motion/AmbientInteraction';
-import AuroraBackground from '../components/motion/AuroraBackground';
 import SparkProvider from '../components/motion/SparkProvider';
 import { GrainOverlay, ScrollProgress } from '../components/motion/Advanced';
 import { useSectionScroll } from '../hooks/useSectionScroll';
@@ -35,7 +34,6 @@ const LandingPage = () => {
   return (
     <div className="landing-page scroll-flow-page">
       <ScrollProgress />
-      <AuroraBackground />
       <GrainOverlay />
       <AmbientInteraction />
       <SparkProvider />
