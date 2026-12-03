@@ -5,6 +5,7 @@ import { CountUp, Magnetic, RevealText } from './motion/Advanced';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import HeroGlassLight from './motion/HeroGlassLight';
 import CardGlowBorder from './motion/CardGlowBorder';
+import { scrollToElement } from '../hooks/useSectionScroll';
 
 const TERMINAL_CMD = 'whoami --role="recruiter" --years=8';
 
@@ -206,7 +207,7 @@ const CompanyLogos = () => {
 const Hero = () => {
   const reducedMotion = usePrefersReducedMotion();
   const scrollTo = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    scrollToElement(document.getElementById(id), { immediate: reducedMotion });
 
   // Gentle parallax: the right-hand column drifts up slower than the page.
   const { scrollY } = useScroll();

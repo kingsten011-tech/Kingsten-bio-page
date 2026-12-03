@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mail, Linkedin, ArrowUpRight, ArrowUp } from 'lucide-react';
+import { scrollToElement } from '../hooks/useSectionScroll';
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -56,7 +57,7 @@ const Footer = () => {
             <p className="font-mono text-[11px] text-white/30">© Kingsten Jones</p>
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => scrollToElement(document.getElementById('hero'))}
               className="w-9 h-9 rounded-full border border-white/10 text-white/60 hover:text-black hover:bg-[#CFEA6B] hover:border-[#CFEA6B] inline-flex items-center justify-center transition-colors"
               aria-label="Back to top"
             >

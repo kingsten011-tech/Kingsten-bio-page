@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
+import Lenis from 'lenis';
 
 const LABEL_CLEARANCE = 48; // px; matches `scroll-margin-top: 3rem` so labels clear the floating nav
-const PAGE = 0.85; // fraction of the viewport moved per step inside a tall section
-const MIN_STEP = 0.3; // never make a step smaller than this fraction of the viewport
-const GESTURE_GAP = 140; // ms of wheel silence that marks a new gesture (filters trackpad inertia)
-
-const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const SNAP_ZONE = 0.3; // settle forward onto a section starting within this fraction of the viewport ahead
+const BACK_ZONE = 0.1; // or back onto one you overshot by less than this
+const IDLE_MS = 160; // how long scrolling must be still before settling
 
 // Document-relative top from offsetTop, which ignores CSS transforms, so sections
 // mid reveal animation (translated a few px) still report their true position.
@@ -15,126 +14,107 @@ const layoutTop = (el) => {
   return top;
 };
 
-const isTypingTarget = (el) =>
-  el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+const easeOutExpo = (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t));
 
 /**
- * Desktop "section to section" scrolling: each wheel gesture (or PageUp/PageDown/Space)
- * glides to the next or previous section. Sections taller than the viewport are
- * paged through in screen-sized steps so no content is skipped.
- * Disabled for touch/coarse pointers, small screens, and prefers-reduced-motion.
+ * Fluid desktop scrolling: wheel/trackpad input is smoothed with momentum (Lenis),
+ * so the page always moves continuously with your hand. When you stop near the
+ * start of a section, it eases gently onto it (label clear of the nav).
+ * Touch devices, small screens and prefers-reduced-motion keep native scrolling.
  */
 export const useSectionScroll = (selector = '[data-snap-section]') => {
   useEffect(() => {
     const desktop = window.matchMedia('(pointer: fine) and (min-width: 1024px)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!desktop.matches || reduced.matches) return undefined;
 
-    let animating = false;
+    const lenis = new Lenis({
+      lerp: 0.085, // lower = silkier glide
+      wheelMultiplier: 0.9,
+      smoothWheel: true,
+      syncTouch: false,
+    });
+    window.__lenis = lenis;
+
     let rafId = 0;
-    let lastWheel = 0;
+    let idleTimer = 0;
+    let snapping = false;
 
-    const enabled = () => desktop.matches && !reduced.matches && document.body.style.overflow !== 'hidden';
+    const starts = () =>
+      [...document.querySelectorAll(selector)].map((el) =>
+        Math.max(0, layoutTop(el) - (el.id === 'hero' ? 0 : LABEL_CLEARANCE))
+      );
 
-    const starts = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const list = [...document.querySelectorAll(selector)]
-        .map((el) => Math.max(0, Math.round(layoutTop(el) - (el.id === 'hero' ? 0 : LABEL_CLEARANCE))))
-        .filter((v) => v <= max)
-        .sort((a, b) => a - b);
-      if (!list.length || list[0] !== 0) list.unshift(0);
-      if (list[list.length - 1] < max) list.push(max);
-      return { list, max };
-    };
-
-    const targetFor = (dir) => {
-      const { list, max } = starts();
-      const y = window.scrollY;
+    const settle = () => {
+      if (snapping || lenis.isStopped) return;
+      const y = lenis.scroll;
       const vh = window.innerHeight;
-      let i = 0;
-      for (let k = 0; k < list.length; k += 1) if (list[k] <= y + 8) i = k;
-      const start = list[i];
-      const end = list[i + 1] ?? max;
-      let target;
-      const minStep = vh * MIN_STEP;
-      if (dir > 0) {
-        // Plenty of this section still below the fold? page down within it first.
-        target = end - (y + vh) > minStep ? Math.min(y + vh * PAGE, end - vh) : end;
-        if (target - y < minStep) target = end;
-      } else if (y - start > 10) {
-        target = y - start < minStep ? start : Math.max(y - vh * PAGE, start);
-      } else {
-        const prev = list[i - 1] ?? 0;
-        // Land on the previous section's last screen, or its top if it's short.
-        target = start - vh - prev > minStep ? start - vh : prev;
-      }
-      return Math.min(Math.max(0, Math.round(target)), max);
+      // Settle forward onto a section coming up in the direction you were scrolling,
+      // or back only if you barely overshot one — never yank you backwards far.
+      const ahead = vh * SNAP_ZONE;
+      const behind = vh * BACK_ZONE;
+      let best = null;
+      starts().forEach((s) => {
+        const d = (s - y) * lastDir; // >0: ahead of you, <0: behind you
+        const ok = (d > 2 && d < ahead) || (d < -2 && -d < behind);
+        if (ok && (best === null || Math.abs(s - y) < Math.abs(best - y))) best = s;
+      });
+      if (best === null) return;
+      snapping = true;
+      lenis.scrollTo(best, {
+        duration: 0.9,
+        easing: easeOutExpo,
+        onComplete: () => {
+          snapping = false;
+        },
+      });
     };
 
-    const animateTo = (target) => {
-      const from = window.scrollY;
-      const dist = target - from;
-      if (Math.abs(dist) < 2) return;
-      const duration = Math.min(1050, Math.max(650, Math.abs(dist) * 0.55));
-      const html = document.documentElement;
-      const prevBehavior = html.style.scrollBehavior;
-      html.style.scrollBehavior = 'auto';
-      animating = true;
-      const t0 = performance.now();
-      const step = (now) => {
-        const t = Math.min(1, (now - t0) / duration);
-        window.scrollTo(0, from + dist * easeInOutCubic(t));
-        if (t < 1) rafId = requestAnimationFrame(step);
-        else {
-          animating = false;
-          html.style.scrollBehavior = prevBehavior;
-        }
-      };
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(step);
-    };
+    let lastDir = 1;
+    lenis.on('scroll', ({ direction }) => {
+      if (direction) lastDir = direction;
+      clearTimeout(idleTimer);
+      if (!snapping) idleTimer = setTimeout(settle, IDLE_MS);
+    });
 
-    const onWheel = (e) => {
-      if (!enabled() || e.ctrlKey) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // horizontal scrolling (e.g. logo row)
-      e.preventDefault();
-      const now = performance.now();
-      const newGesture = now - lastWheel > GESTURE_GAP;
-      lastWheel = now;
-      if (animating || !newGesture || Math.abs(e.deltaY) < 2) return;
-      animateTo(targetFor(Math.sign(e.deltaY)));
+    // A new wheel gesture always wins over an in-progress settle.
+    const onWheel = () => {
+      if (snapping) snapping = false;
     };
+    window.addEventListener('wheel', onWheel, { passive: true });
 
-    const onKey = (e) => {
-      if (!enabled() || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (isTypingTarget(document.activeElement)) return;
-      const active = document.activeElement;
-      const onButton = active && (active.tagName === 'BUTTON' || active.getAttribute('role') === 'button');
-      let dir = 0;
-      if (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey && !onButton)) dir = 1;
-      else if (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey && !onButton)) dir = -1;
-      if (!dir) return;
-      e.preventDefault();
-      if (!animating) animateTo(targetFor(dir));
+    // Pause while the photo viewer (or anything else) locks body scroll.
+    const lockObserver = new MutationObserver(() => {
+      if (document.body.style.overflow === 'hidden') lenis.stop();
+      else lenis.start();
+    });
+    lockObserver.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     };
+    rafId = requestAnimationFrame(raf);
 
-    // Any manual scrollbar drag / nav jump cancels a running glide.
-    const cancel = () => {
-      if (!animating) return;
-      cancelAnimationFrame(rafId);
-      animating = false;
-      document.documentElement.style.scrollBehavior = '';
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false });
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('mousedown', cancel);
     return () => {
-      cancel();
+      cancelAnimationFrame(rafId);
+      clearTimeout(idleTimer);
       window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('mousedown', cancel);
+      lockObserver.disconnect();
+      lenis.destroy();
+      if (window.__lenis === lenis) delete window.__lenis;
     };
   }, [selector]);
+};
+
+/** Scroll to an element through Lenis when it's active (keeps motion consistent). */
+export const scrollToElement = (el, { offset = -LABEL_CLEARANCE, immediate = false } = {}) => {
+  if (!el) return;
+  if (window.__lenis) {
+    window.__lenis.scrollTo(el.id === 'hero' ? 0 : el, { offset, immediate, duration: 1.1, easing: easeOutExpo });
+  } else {
+    el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' });
+  }
 };
 
 export default useSectionScroll;

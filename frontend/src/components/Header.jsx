@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Magnetic, useActiveSection } from './motion/Advanced';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { scrollToElement } from '../hooks/useSectionScroll';
 
 const navItems = [
   { id: 'about', label: 'About' },
@@ -30,7 +31,7 @@ const Header = ({ scrolled }) => {
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      scrollToElement(element, { immediate: reducedMotion });
       setMobileMenuOpen(false);
     }
   };
