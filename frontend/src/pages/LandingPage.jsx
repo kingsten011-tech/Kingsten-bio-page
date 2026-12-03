@@ -14,13 +14,9 @@ import ScrollReveal from '../components/motion/ScrollReveal';
 import AmbientInteraction from '../components/motion/AmbientInteraction';
 import SparkProvider from '../components/motion/SparkProvider';
 import { GrainOverlay, ScrollProgress } from '../components/motion/Advanced';
-import { useSectionScroll } from '../hooks/useSectionScroll';
-
-const SNAP_SECTIONS = '#hero, main section[id], footer';
 
 const LandingPage = () => {
   const [scrolled, setScrolled] = useState(false);
-  useSectionScroll(SNAP_SECTIONS);
 
   useEffect(() => {
     const handleScroll = () => {
