@@ -50,17 +50,17 @@ const Header = ({ scrolled }) => {
           className="flex items-center gap-3 group rounded-full pr-2"
           aria-label="Back to top"
         >
-          <div className="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#CFEA6B] ring-offset-2 ring-offset-[#F1EDE3]">
+          <div className="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#CFEA6B] ring-offset-2 ring-offset-[#0a0a09]">
             <img src="/images/profile.jpg" alt="" className="w-full h-full object-cover" />
           </div>
           <div className="font-mono text-[14px] tracking-tight">
-            <span className="text-black">kingsten-jones</span>
-            <span className="text-black/40">.bio</span>
+            <span className="text-white">kingsten-jones</span>
+            <span className="text-white/45">.bio</span>
           </div>
         </button>
 
         {/* Desktop menu with sliding active indicator */}
-        <div className="hidden lg:flex items-center gap-1 rounded-full bg-black/[0.035] p-1">
+        <div className="hidden lg:flex items-center gap-1 rounded-full bg-white/[0.05] p-1">
           {navItems.map(({ id, label }) => {
             const isActive = active === id;
             return (
@@ -70,7 +70,7 @@ const Header = ({ scrolled }) => {
                 data-testid={`nav-${id}`}
                 aria-current={isActive ? 'true' : undefined}
                 className={`relative font-mono text-[12.5px] px-3.5 py-1.5 rounded-full transition-colors duration-300 ${
-                  isActive ? 'text-black' : 'text-black/55 hover:text-black'
+                  isActive ? 'text-black' : 'text-white/55 hover:text-white'
                 }`}
               >
                 {isActive && (
@@ -91,7 +91,7 @@ const Header = ({ scrolled }) => {
             <button
               onClick={() => scrollToSection('contact')}
               data-testid="get-in-touch-btn"
-              className="premium-btn premium-btn-dark btn-sheen inline-flex items-center gap-2 bg-black text-white pl-5 pr-4 py-2.5 rounded-full font-mono text-[12.5px] hover:gap-3"
+              className="premium-btn premium-btn-lime btn-sheen inline-flex items-center gap-2 bg-[#CFEA6B] text-black hover:bg-white pl-5 pr-4 py-2.5 rounded-full font-mono text-[12.5px] hover:gap-3"
             >
               Get In Touch
               <ArrowUpRight size={14} />
@@ -100,7 +100,7 @@ const Header = ({ scrolled }) => {
         </div>
 
         <button
-          className="lg:hidden w-10 h-10 rounded-full bg-black text-white inline-flex items-center justify-center"
+          className="lg:hidden w-10 h-10 rounded-full bg-[#CFEA6B] text-black inline-flex items-center justify-center"
           onClick={() => setMobileMenuOpen((o) => !o)}
           data-testid="mobile-menu-toggle"
           aria-expanded={mobileMenuOpen}
@@ -128,11 +128,11 @@ const Header = ({ scrolled }) => {
                   transition={{ delay: 0.03 * i, duration: 0.25 }}
                   onClick={() => scrollToSection(id)}
                   className={`flex items-center justify-between font-display font-bold text-xl text-left px-4 py-3 rounded-2xl ${
-                    active === id ? 'bg-[#CFEA6B] text-black' : 'text-black/80 hover:bg-black/[0.04]'
+                    active === id ? 'bg-[#CFEA6B] text-black' : 'text-white/80 hover:bg-white/[0.05]'
                   }`}
                 >
                   {label}
-                  <span className="font-mono text-[11px] text-black/40">0{i + 1}</span>
+                  <span className="font-mono text-[11px] text-white/45">0{i + 1}</span>
                 </motion.button>
               ))}
             </div>

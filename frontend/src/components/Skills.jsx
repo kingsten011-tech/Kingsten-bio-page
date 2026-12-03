@@ -51,13 +51,13 @@ const Skills = () => {
     <section
       id="skills"
       data-testid="skills-section"
-      className="site-section bg-[#F1EDE3]"
+      className="site-section bg-[#0a0a09]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="05"
           label="Skills"
-          title={[{ text: 'The recruiting' }, { text: 'stack.', className: 'text-black/30' }]}
+          title={[{ text: 'The recruiting' }, { text: 'stack.', className: 'text-white/30' }]}
         />
 
         <div className="grid md:grid-cols-3 gap-4 lg:gap-5">
@@ -65,21 +65,21 @@ const Skills = () => {
             <div
               key={id}
               data-testid={`stack-column-${id}`}
-              className="premium-card ambient-surface spark-interactive relative overflow-hidden bg-white rounded-3xl site-card-pad border border-black/5"
+              className="premium-card ambient-surface spark-interactive relative overflow-hidden bg-white/[0.03] rounded-3xl site-card-pad border border-white/10"
             >
               <CardGlowBorder />
               <div className="relative z-[1]">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-[#0E0E0C] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#CFEA6B]/10 border border-[#CFEA6B]/20 flex items-center justify-center">
                     <Icon size={18} className="text-[#CFEA6B]" />
                   </div>
-                  <div className="font-mono text-[11px] tracking-widest text-black/60">{label}</div>
+                  <div className="font-mono text-[11px] tracking-widest text-white/60">{label}</div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {items.map((item, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#F1EDE3] border border-black/5 font-mono text-[11px] text-black/75 hover:bg-[#E8E4D8] transition-colors"
+                      className="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-white/75 hover:bg-white/[0.08] transition-colors"
                     >
                       {item}
                     </span>

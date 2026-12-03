@@ -8,7 +8,7 @@ import { SectionHeading } from './motion/Advanced';
 const FeatureProject = () => (
   <div
     data-testid="featured-project"
-    className="premium-card-dark ambient-surface-dark spark-interactive bg-[#0E0E0C] text-white rounded-2xl site-card-pad lg:px-8 mb-4 relative overflow-hidden"
+    className="premium-card-dark ambient-surface-dark spark-interactive bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl site-card-pad lg:px-8 mb-4 relative overflow-hidden"
     style={brandGlowStyle('atlassian')}
   >
     <CardGlowBorder dark brand />
@@ -49,7 +49,7 @@ const FeatureProject = () => (
 const ProjectCard = ({ project }) => (
   <div
     data-testid={`project-${project.id}`}
-    className="premium-card ambient-surface spark-interactive bg-white rounded-2xl site-card-pad border border-black/5 hover:border-black/15 flex flex-col relative overflow-hidden touch-manipulation"
+    className="premium-card ambient-surface spark-interactive bg-white/[0.03] rounded-2xl site-card-pad border border-white/10 hover:border-white/20 flex flex-col relative overflow-hidden touch-manipulation"
     style={brandGlowStyle(project.companyId)}
   >
     <CardGlowBorder brand />
@@ -60,15 +60,15 @@ const ProjectCard = ({ project }) => (
         </span>
         <CompanyLogo id={project.companyId} size="sm" />
       </div>
-      <h3 className="font-display font-black text-lg lg:text-xl leading-tight tracking-tight text-black mb-2">
+      <h3 className="font-display font-black text-lg lg:text-xl leading-tight tracking-tight text-white mb-2">
         {project.title}
       </h3>
-      <p className="text-[13px] text-black/70 leading-snug mb-4">{project.description}</p>
+      <p className="text-[13px] text-white/70 leading-snug mb-4">{project.description}</p>
       <div className="flex flex-wrap gap-2 mb-3">
         {project.bullets.map((b, i) => (
           <span
             key={i}
-            className="inline-flex items-center px-3 py-1.5 rounded-md bg-black/[0.04] border border-black/5 font-mono text-[10px] text-black/70"
+            className="inline-flex items-center px-3 py-1.5 rounded-md bg-white/[0.05] border border-white/10 font-mono text-[10px] text-white/70"
           >
             → {b}
           </span>
@@ -76,7 +76,7 @@ const ProjectCard = ({ project }) => (
       </div>
       <div className="flex flex-wrap gap-3">
         {project.tags.map((t, i) => (
-          <span key={i} className="font-mono text-[10px] text-black/35">{t}</span>
+          <span key={i} className="font-mono text-[10px] text-white/40">{t}</span>
         ))}
       </div>
     </div>
@@ -135,13 +135,13 @@ const Projects = () => {
     <section
       id="projects"
       data-testid="projects-section"
-      className="site-section bg-[#F7F4EA]"
+      className="site-section bg-[#0E0E0C]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="03"
           label="Notable Projects"
-          title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-black/30' }]}
+          title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-white/30' }]}
           aside="Initiatives that went beyond filling roles — founding teams, internal tooling, and process design."
         />
 

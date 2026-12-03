@@ -169,7 +169,7 @@ export const SectionHeading = ({
   return (
     <div className={`site-section-header ${className}`}>
       <div ref={ref} className="flex items-center gap-3 mb-5">
-        <span className={`font-mono text-[11px] tabular-nums ${dark ? 'text-[#CFEA6B]' : 'text-black/80'}`}>
+        <span className={`font-mono text-[11px] tabular-nums text-[#CFEA6B]`}>
           {index}
         </span>
         {reducedMotion ? (
@@ -183,7 +183,7 @@ export const SectionHeading = ({
             transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
           />
         )}
-        <span className={`font-mono text-[11px] uppercase tracking-[0.18em] ${dark ? 'text-white/50' : 'text-black/45'}`}>
+        <span className={`font-mono text-[11px] uppercase tracking-[0.18em] text-white/50`}>
           {label}
         </span>
       </div>
@@ -193,12 +193,10 @@ export const SectionHeading = ({
           segments={segments}
           className={`font-display font-black leading-[1.04] tracking-tight max-w-3xl ${
             compact ? 'text-[1.75rem] sm:text-[30px] lg:text-[40px]' : 'text-[2rem] sm:text-[36px] lg:text-[52px]'
-          } ${
-            dark ? 'text-white' : 'text-black'
-          } ${titleClassName}`}
+          } text-white ${titleClassName}`}
         />
         {aside ? (
-          <p className={`font-mono text-[11px] leading-relaxed max-w-xs ${dark ? 'text-white/45' : 'text-black/45'}`}>
+          <p className={`font-mono text-[11px] leading-relaxed max-w-xs text-white/45`}>
             {aside}
           </p>
         ) : null}

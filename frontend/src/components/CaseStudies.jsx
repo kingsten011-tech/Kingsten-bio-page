@@ -9,13 +9,13 @@ const CaseStudies = () => {
     <section
       id="case-studies"
       data-testid="case-studies-section"
-      className="site-section bg-[#F7F4EA]"
+      className="site-section bg-[#0E0E0C]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="04"
           label="Problems Solved"
-          title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-black/30' }]}
+          title={[{ text: 'Problems' }, { text: 'solved.', className: 'text-white/30' }]}
           aside="Hard hiring problems, how I approached them, and what changed."
         />
 

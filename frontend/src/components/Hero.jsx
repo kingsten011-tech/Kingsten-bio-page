@@ -72,7 +72,7 @@ const TerminalWindow = () => {
   const done = lines >= TERMINAL_LINES.length;
 
   return (
-    <div data-testid="hero-terminal" className="terminal-shell premium-card-dark ambient-surface-dark spark-interactive relative bg-[#0E0E0C] rounded-2xl overflow-hidden w-full max-w-md mx-auto">
+    <div data-testid="hero-terminal" className="terminal-shell premium-card-dark ambient-surface-dark spark-interactive relative bg-[#121210] border border-white/10 rounded-2xl overflow-hidden w-full max-w-md mx-auto">
       <CardGlowBorder dark />
       <div className="flex items-center gap-2 px-4 py-3 border-b border-white/5">
         <div className="flex gap-1.5">
@@ -108,12 +108,12 @@ const TerminalWindow = () => {
 };
 
 const StatBox = ({ value, suffix = '', label }) => (
-  <div className="premium-card ambient-surface spark-interactive relative overflow-hidden bg-white/60 border border-black/5 rounded-2xl px-4 py-4 backdrop-blur-sm">
+  <div className="premium-card ambient-surface spark-interactive relative overflow-hidden bg-white/[0.04] border border-white/10 rounded-2xl px-4 py-4 backdrop-blur-sm">
     <CardGlowBorder />
-    <div className="font-display text-2xl md:text-[28px] font-black text-black leading-none mb-2">
+    <div className="font-display text-2xl md:text-[28px] font-black text-white leading-none mb-2">
       <CountUp value={value} suffix={suffix} />
     </div>
-    <div className="font-mono text-[9px] tracking-widest text-black/50 uppercase">{label}</div>
+    <div className="font-mono text-[9px] tracking-widest text-white/50 uppercase">{label}</div>
   </div>
 );
 
@@ -155,7 +155,7 @@ const LogoItem = ({ logo }) => {
           <path fill="#FBBC05" d="M10.32 28.08a13.21 13.21 0 0 1 0-8.16v-5.7H2.98a22 22 0 0 0 0 19.56l7.34-5.7Z"/>
           <path fill="#EA4335" d="M24 9.92c3.23 0 6.13 1.11 8.41 3.3l6.3-6.3A22 22 0 0 0 24 2C15.46 2 8.07 6.9 4.36 14.22l7.34 5.7A13.16 13.16 0 0 1 24 9.92Z"/>
         </svg>
-        <span className="font-medium text-xl tracking-tight text-black/85" style={{ fontFamily: 'Arial, sans-serif' }}>
+        <span className="font-medium text-xl tracking-tight text-white/85" style={{ fontFamily: 'Arial, sans-serif' }}>
           Google
         </span>
       </div>
@@ -182,8 +182,8 @@ const CompanyLogos = () => {
   return (
     <div className="mt-16 lg:mt-20">
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-black/45">Trusted by teams at</span>
-        <span className="h-px flex-1 bg-gradient-to-r from-black/10 to-transparent" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">Trusted by teams at</span>
+        <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
       </div>
       <div
         data-testid="company-marquee"
@@ -216,7 +216,7 @@ const Hero = () => {
     <section
       id="hero"
       data-testid="hero-section"
-      className="relative bg-[#F1EDE3] pt-28 sm:pt-32 pb-12 sm:pb-16 lg:pt-36 lg:pb-16 overflow-hidden"
+      className="relative bg-[#0a0a09] pt-28 sm:pt-32 pb-12 sm:pb-16 lg:pt-36 lg:pb-16 overflow-hidden"
     >
       <HeroGlassLight />
       <div aria-hidden="true" className="hero-grid absolute inset-0 z-[2] pointer-events-none" />
@@ -224,21 +224,21 @@ const Hero = () => {
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10 relative z-10">
         {/* Status pill */}
-        <div className="hero-reveal inline-flex items-center gap-2.5 bg-white/70 border border-black/5 rounded-full pl-2 pr-3.5 py-1.5 mb-10 backdrop-blur-sm shadow-[0_8px_24px_-16px_rgba(10,10,9,0.25)]">
+        <div className="hero-reveal inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/10 rounded-full pl-2 pr-3.5 py-1.5 mb-10 backdrop-blur-sm shadow-[0_8px_24px_-16px_rgba(10,10,9,0.25)]">
           <span className="relative flex h-2 w-2 ml-1">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7DAF15] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7DAF15]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#CFEA6B] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#CFEA6B]"></span>
           </span>
-          <span className="font-mono text-[11px] text-black/70">Open to Talk Talent Strategy</span>
-          <span className="hidden sm:inline font-mono text-[11px] text-black/30">·</span>
-          <span className="hidden sm:inline font-mono text-[11px] text-black/50">Senior Recruiter @ Atlassian</span>
+          <span className="font-mono text-[11px] text-white/70">Open to Talk Talent Strategy</span>
+          <span className="hidden sm:inline font-mono text-[11px] text-white/30">·</span>
+          <span className="hidden sm:inline font-mono text-[11px] text-white/50">Senior Recruiter @ Atlassian</span>
         </div>
 
         <div className="grid lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-16 items-start">
           <div className="hero-reveal hero-reveal-delay-1">
-            <div className="font-mono text-xs text-black/40 mb-5">// Hello, World</div>
+            <div className="font-mono text-xs text-white/45 mb-5">// Hello, World</div>
 
-            <h1 className="font-display font-black text-[#0a0a0a] leading-[0.95] tracking-tight mb-8">
+            <h1 className="font-display font-black text-white leading-[0.95] tracking-tight mb-8">
               <RevealText
                 as="span"
                 text="Kingsten Jones."
@@ -248,7 +248,7 @@ const Hero = () => {
               <RevealText
                 as="span"
                 text="I hire the teams building"
-                className="block text-[24px] sm:text-[30px] lg:text-[42px] text-black/30 mt-4 leading-[1.08]"
+                className="block text-[24px] sm:text-[30px] lg:text-[42px] text-white/30 mt-4 leading-[1.08]"
                 delay={0.35}
                 stagger={0.035}
               />
@@ -284,9 +284,9 @@ const Hero = () => {
               </span>
             </h1>
 
-            <p className="text-[15px] lg:text-base text-black/70 max-w-xl leading-relaxed mb-9">
+            <p className="text-[15px] lg:text-base text-white/70 max-w-xl leading-relaxed mb-9">
               Building engineering teams across India, Singapore, Australia, Hong Kong &amp; London.
-              Currently building specialty teams at <span className="font-semibold text-black">Atlassian</span>.
+              Currently building specialty teams at <span className="font-semibold text-white">Atlassian</span>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mb-7">
@@ -294,7 +294,7 @@ const Hero = () => {
                 <button
                   onClick={() => scrollTo('experience')}
                   data-testid="see-journey-btn"
-                  className="premium-btn premium-btn-dark btn-sheen inline-flex items-center gap-2.5 bg-black text-white pl-6 pr-5 py-3.5 rounded-full font-mono text-[13px] hover:bg-black/85 group"
+                  className="premium-btn premium-btn-lime btn-sheen inline-flex items-center gap-2.5 bg-[#CFEA6B] text-black hover:bg-white pl-6 pr-5 py-3.5 rounded-full font-mono text-[13px] group"
                 >
                   See the Journey
                   <ArrowDown size={13} className="group-hover:translate-y-0.5 transition-transform" />
@@ -302,13 +302,13 @@ const Hero = () => {
               </Magnetic>
               <button
                 onClick={() => scrollTo('projects')}
-                className="premium-link inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-mono text-[13px] text-black/70 hover:text-black border border-black/10 hover:border-black/25 bg-white/40 backdrop-blur-sm group"
+                className="premium-link inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-mono text-[13px] text-white/70 hover:text-white border border-white/10 hover:border-white/30 bg-white/[0.04] backdrop-blur-sm group"
               >
                 What I&apos;ve built
                 <ArrowUpRight size={13} className="group-hover:rotate-45 transition-transform duration-300" />
               </button>
             </div>
-            <div className="inline-flex items-center gap-2 font-mono text-[12px] text-black/60">
+            <div className="inline-flex items-center gap-2 font-mono text-[12px] text-white/60">
               <MapPin size={13} />
               Bangalore, India
             </div>

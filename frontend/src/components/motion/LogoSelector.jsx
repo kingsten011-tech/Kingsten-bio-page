@@ -59,7 +59,7 @@ export const LogoSelectorButton = ({
         <span
           aria-hidden="true"
           className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full transition-colors ${
-            isActive ? 'bg-[#7DAF15]' : 'bg-black/15'
+            isActive ? 'bg-[#7DAF15]' : 'bg-black/20'
           }`}
         />
       )}

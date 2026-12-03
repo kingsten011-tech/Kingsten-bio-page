@@ -276,11 +276,11 @@ const ExperiencePanel = ({ exp }) => (
       <div>
         <CompanyIdentityBlock brandId={exp.id} company={exp.company} badge={exp.badge} />
 
-        <p className="font-display font-bold text-base sm:text-lg text-black/85 leading-snug mb-3">
+        <p className="font-display font-bold text-base sm:text-lg text-white/85 leading-snug mb-3">
           {exp.role}
         </p>
 
-        <div className="font-mono text-[11px] text-black/40 flex flex-wrap items-center gap-3 mb-4">
+        <div className="font-mono text-[11px] text-white/45 flex flex-wrap items-center gap-3 mb-4">
           <span>{exp.period}</span>
           <span className="flex items-center gap-1">
             <MapPin size={10} />
@@ -288,7 +288,7 @@ const ExperiencePanel = ({ exp }) => (
           </span>
         </div>
 
-        <p className="text-sm text-black/70 leading-relaxed mb-5 max-w-2xl">
+        <p className="text-sm text-white/70 leading-relaxed mb-5 max-w-2xl">
           {exp.summary}
         </p>
 
@@ -326,13 +326,13 @@ const Experience = () => {
     <section
       id="experience"
       data-testid="experience-section"
-      className="site-section bg-[#F1EDE3]"
+      className="site-section bg-[#0a0a09]"
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-10">
         <SectionHeading
           index="02"
           label="Experience"
-          title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-black/30' }]}
+          title={[{ text: "Where I've" }, { text: 'built teams.', className: 'text-white/30' }]}
           aside="Select a company to explore scope and impact."
         />
 
