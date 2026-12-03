@@ -19,6 +19,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Phones & tablets: native momentum scrolling that eases onto section starts */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:has(.scroll-flow-page) { scroll-snap-type: y proximity; }
+  .scroll-flow-page #hero,
+  .scroll-flow-page main section[id],
+  .scroll-flow-page footer { scroll-snap-align: start; }
+}
 /* Lenis smooth scrolling (desktop) */
 html.lenis,
 html.lenis body { height: auto; }

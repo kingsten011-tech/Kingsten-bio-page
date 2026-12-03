@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 
 const LABEL_CLEARANCE = 48; // px; matches `scroll-margin-top: 3rem` so labels clear the floating nav
-const SNAP_ZONE = 0.3; // settle forward onto a section starting within this fraction of the viewport ahead
-const BACK_ZONE = 0.1; // or back onto one you overshot by less than this
-const IDLE_MS = 160; // how long scrolling must be still before settling
+const SNAP_AHEAD = 0.5; // glide forward onto a section whose start is within this fraction of the viewport
+const SNAP_BEHIND = 0.12; // or back onto one you overshot by less than this
+const IDLE = { trackpad: 140, mouse: 200 }; // ms without wheel input that ends a gesture
 
 // Document-relative top from offsetTop, which ignores CSS transforms, so sections
 // mid reveal animation (translated a few px) still report their true position.
@@ -16,21 +16,27 @@ const layoutTop = (el) => {
 
 const easeOutExpo = (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t));
 
+// Mouse wheels send big, evenly sized notches (or line/page units); trackpads send
+// a fast stream of small, uneven pixel deltas with a long momentum tail.
+const isMouseWheel = (e) =>
+  e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+
 /**
- * Fluid desktop scrolling: wheel/trackpad input is smoothed with momentum (Lenis),
- * so the page always moves continuously with your hand. When you stop near the
- * start of a section, it eases gently onto it (label clear of the nav).
- * Touch devices, small screens and prefers-reduced-motion keep native scrolling.
+ * Fluid section-to-section scrolling for laptops and desktops.
+ *  - Trackpad: the page follows your fingers; when the swipe (and its momentum)
+ *    ends near a section, it glides onto it. The momentum tail can't stall the glide.
+ *  - Mouse wheel: each notch scrolls smoothly; pausing near a section glides onto it.
+ * Phones and tablets keep native momentum scrolling, with CSS scroll-snap in App.css.
  */
 export const useSectionScroll = (selector = '[data-snap-section]') => {
   useEffect(() => {
-    const desktop = window.matchMedia('(pointer: fine) and (min-width: 1024px)');
+    const coarse = window.matchMedia('(pointer: coarse)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktop.matches || reduced.matches) return undefined;
+    if (coarse.matches || reduced.matches) return undefined;
 
     const lenis = new Lenis({
-      lerp: 0.085, // lower = silkier glide
-      wheelMultiplier: 0.9,
+      lerp: 0.1,
+      wheelMultiplier: 1,
       smoothWheel: true,
       syncTouch: false,
     });
@@ -38,7 +44,11 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
 
     let rafId = 0;
     let idleTimer = 0;
-    let snapping = false;
+    let settling = false;
+    let tailMag = 0; // last momentum delta seen while settling
+    let dir = 1;
+    let kind = 'trackpad';
+    let gestureStart = 0; // scroll position when the current gesture began
 
     const starts = () =>
       [...document.querySelectorAll(selector)].map((el) =>
@@ -46,42 +56,59 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
       );
 
     const settle = () => {
-      if (snapping || lenis.isStopped) return;
-      const y = lenis.scroll;
+      if (lenis.isStopped) return;
+      const y = lenis.targetScroll; // where the page is heading, not where it is mid-glide
       const vh = window.innerHeight;
-      // Settle forward onto a section coming up in the direction you were scrolling,
-      // or back only if you barely overshot one — never yank you backwards far.
-      const ahead = vh * SNAP_ZONE;
-      const behind = vh * BACK_ZONE;
       let best = null;
       starts().forEach((s) => {
-        const d = (s - y) * lastDir; // >0: ahead of you, <0: behind you
-        const ok = (d > 2 && d < ahead) || (d < -2 && -d < behind);
+        const d = (s - y) * dir; // >0 ahead of you, <0 behind you
+        const crossed = (s - gestureStart) * dir > 2; // only settle back onto one you scrolled past
+        const ok = (d > 2 && d < vh * SNAP_AHEAD) || (d <= 2 && crossed && -d < vh * SNAP_BEHIND);
         if (ok && (best === null || Math.abs(s - y) < Math.abs(best - y))) best = s;
       });
-      if (best === null) return;
-      snapping = true;
+      if (best === null || Math.abs(best - lenis.scroll) < 2) return;
+      settling = true;
       lenis.scrollTo(best, {
-        duration: 0.9,
+        duration: 0.85,
         easing: easeOutExpo,
         onComplete: () => {
-          snapping = false;
+          settling = false;
         },
       });
     };
 
-    let lastDir = 1;
-    lenis.on('scroll', ({ direction }) => {
-      if (direction) lastDir = direction;
-      clearTimeout(idleTimer);
-      if (!snapping) idleTimer = setTimeout(settle, IDLE_MS);
-    });
+    // Capture phase: runs before Lenis's own wheel listener, so we can drop
+    // trackpad momentum that would otherwise interrupt a glide.
+    const onWheel = (e) => {
+      const dy = e.deltaY;
+      if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return; // sideways gestures aren't ours
+      const mouse = isMouseWheel(e);
+      const d = Math.sign(dy);
+      const mag = Math.abs(dy);
 
-    // A new wheel gesture always wins over an in-progress settle.
-    const onWheel = () => {
-      if (snapping) snapping = false;
+      if (settling) {
+        // Trackpad momentum decays; a new swipe accelerates or reverses.
+        const isTail = !mouse && d === dir && mag <= tailMag * 1.15 + 1;
+        if (isTail) {
+          tailMag = mag;
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        settling = false; // a deliberate new gesture always wins
+      }
+
+      if (!idleTimer || d !== dir) gestureStart = lenis.targetScroll;
+      kind = mouse ? 'mouse' : 'trackpad';
+      dir = d;
+      tailMag = mag;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        idleTimer = 0;
+        settle();
+      }, IDLE[kind]);
     };
-    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
 
     // Pause while the photo viewer (or anything else) locks body scroll.
     const lockObserver = new MutationObserver(() => {
@@ -99,7 +126,7 @@ export const useSectionScroll = (selector = '[data-snap-section]') => {
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(idleTimer);
-      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('wheel', onWheel, { capture: true });
       lockObserver.disconnect();
       lenis.destroy();
       if (window.__lenis === lenis) delete window.__lenis;
