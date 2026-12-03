@@ -8,7 +8,7 @@ import { SectionHeading } from './motion/Advanced';
 const FeatureProject = () => (
   <div
     data-testid="featured-project"
-    className="premium-card-dark ambient-surface-dark spark-interactive bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl site-card-pad lg:px-8 mb-4 relative overflow-hidden"
+    className="premium-card-dark ambient-surface-dark spark-interactive bg-gradient-to-br from-[#1a1c12] via-[#141412] to-[#121210] border border-[#CFEA6B]/20 text-white rounded-2xl p-5 lg:p-6 lg:px-8 mb-3 relative overflow-hidden"
     style={brandGlowStyle('atlassian')}
   >
     <CardGlowBorder dark brand />
@@ -19,13 +19,12 @@ const FeatureProject = () => (
         </span>
         <CompanyLogo id="atlassian" size="sm" />
       </div>
-      <h3 className="font-display font-black text-2xl lg:text-[34px] mb-3 tracking-tight leading-tight">
+      <h3 className="font-display font-black text-xl lg:text-[28px] mb-2 tracking-tight leading-tight">
         Recruiter Canvas
       </h3>
       <p className="text-sm text-white/70 leading-relaxed mb-4 max-w-2xl">
-        Building a unified recruiting application integrating ATS, scheduling, and reporting systems —
-        reducing manual effort, improving recruiter efficiency, and accelerating hiring through better
-        pipeline visibility and analytics. A more complex evolution of existing recruiter cockpits.
+        A unified recruiting app joining ATS, scheduling and reporting, so recruiters spend less time on
+        manual work and get clearer pipeline visibility.
       </p>
       <div className="flex flex-wrap gap-2 mb-3">
         {['Pipeline visibility', 'Faster hiring', 'Recruiter productivity'].map((p, i) => (
@@ -46,87 +45,143 @@ const FeatureProject = () => (
   </div>
 );
 
+const STATUS_STYLES = {
+  SHIPPED: 'bg-[#D4F1B5] text-[#3b6308]',
+  LAUNCHED: 'bg-[#E0DAFB] text-[#4a3da7]',
+  ADOPTED: 'bg-[#CFE9F5] text-[#1f5778]',
+  OWNED: 'bg-[#F8D2E2] text-[#9b2c5e]',
+  LED: 'bg-[#FFE7B3] text-[#7a5200]',
+};
+
 const ProjectCard = ({ project }) => (
   <div
     data-testid={`project-${project.id}`}
-    className="premium-card ambient-surface spark-interactive bg-white/[0.03] rounded-2xl site-card-pad border border-white/10 hover:border-white/20 flex flex-col relative overflow-hidden touch-manipulation"
+    className="premium-card ambient-surface spark-interactive group h-full bg-white/[0.03] rounded-xl p-4 lg:p-5 border border-white/10 hover:border-white/20 flex flex-col relative overflow-hidden touch-manipulation"
     style={brandGlowStyle(project.companyId)}
   >
     <CardGlowBorder brand />
-    <div className="relative z-[1] flex flex-col">
-      <div className="flex items-center gap-3 mb-3">
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[10px] font-bold tracking-wider ${project.statusColor}`}>
+    <div className="relative z-[1] flex flex-col h-full">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <CompanyLogo id={project.companyId} size="sm" />
+        <span
+          className={`inline-flex items-center px-2 py-0.5 rounded-full font-mono text-[9px] font-bold tracking-wider ${STATUS_STYLES[project.status]}`}
+        >
           {project.status}
         </span>
-        <CompanyLogo id={project.companyId} size="sm" />
       </div>
-      <h3 className="font-display font-black text-lg lg:text-xl leading-tight tracking-tight text-white mb-2">
+      <h3 className="font-display font-black text-[15px] lg:text-base leading-tight tracking-tight text-white mb-1.5">
         {project.title}
       </h3>
-      <p className="text-[13px] text-white/70 leading-snug mb-4">{project.description}</p>
-      <div className="flex flex-wrap gap-2 mb-3">
-        {project.bullets.map((b, i) => (
-          <span
-            key={i}
-            className="inline-flex items-center px-3 py-1.5 rounded-md bg-white/[0.05] border border-white/10 font-mono text-[10px] text-white/70"
-          >
-            → {b}
-          </span>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-3">
-        {project.tags.map((t, i) => (
-          <span key={i} className="font-mono text-[10px] text-white/40">{t}</span>
-        ))}
+      <p className="text-[12.5px] text-white/60 leading-snug mb-4">{project.description}</p>
+      <div className="mt-auto pt-3 border-t border-white/[0.07] font-mono text-[10.5px] text-[#CFEA6B] flex items-center gap-1.5">
+        <span aria-hidden="true">→</span>
+        <span>{project.metric}</span>
       </div>
     </div>
   </div>
 );
 
 const projects = [
+  // Postman
   {
     id: 'postbot',
     status: 'SHIPPED',
-    statusColor: 'bg-[#D4F1B5] text-[#3b6308]',
-    company: 'Postman',
     companyId: 'postman',
-    title: 'Postbot AI — Founding Team',
-    description: 'Built the founding engineering team for Postbot AI alongside co-founder Abhijit Kane. The product is now projected to drive $2M+ ARR.',
-    bullets: ['$2M+ ARR projection', 'First AI Applied Engineer', 'GA-ready org'],
-    tags: ['#ai-ml', '#founding-hiring', '#leadership'],
+    title: 'Postbot AI founding team',
+    description: 'Built the founding engineering team with co-founder Abhijit Kane, including Postman\'s first AI Applied Engineer.',
+    metric: '$2M+ projected ARR',
   },
   {
     id: 'performance',
-    status: 'GA 2025',
-    statusColor: 'bg-[#E0DAFB] text-[#4a3da7]',
-    company: 'Postman',
+    status: 'LAUNCHED',
     companyId: 'postman',
-    title: 'Performance Testing — Founding Team',
-    description: "Recruited the founding engineering org for Postman's Performance Testing product, slated for general availability in 2025.",
-    bullets: ['GA-ready team', 'Cross-functional hires'],
-    tags: ['#performance', '#backend', '#founding-hiring'],
+    title: 'Performance Testing founding team',
+    description: 'Recruited the founding org for Postman\'s Performance Testing product, built for its GA launch.',
+    metric: '30+ hires · TAT < 40 days',
+  },
+  {
+    id: 'lean-loop',
+    status: 'ADOPTED',
+    companyId: 'postman',
+    title: 'Leaner interview loop',
+    description: 'Interview rubrics per engineering level plus interviewer calibration to raise talent density.',
+    metric: 'PTR 15:1 → 8:1',
+  },
+  // The Trade Desk
+  {
+    id: 'blr-build',
+    status: 'LED',
+    companyId: 'thetradedesk',
+    title: 'Bangalore team from zero',
+    description: 'Built the first India tech team with the Director of Eng APAC, from SE1 to Principal and the first intern.',
+    metric: '~70% source → offer',
+  },
+  {
+    id: 'apac-design',
+    status: 'SHIPPED',
+    companyId: 'thetradedesk',
+    title: 'APAC design leadership',
+    description: 'Hired a Head of Product Design and Principal Designer across Singapore and Australia.',
+    metric: 'One of APAC\'s largest UX roles',
   },
   {
     id: 'apac',
     status: 'ADOPTED',
-    statusColor: 'bg-[#CFE9F5] text-[#1f5778]',
-    company: 'The Trade Desk',
     companyId: 'thetradedesk',
-    title: 'APAC Hiring Playbook',
-    description: 'Designed APAC hiring strategy — interviewer calibration, candidate prep docs, unified hiring process, onboarding flow — used across Singapore, Australia & India.',
-    bullets: ['~70% source→offer PTR', 'DEI-first pipeline', 'Cross-region adoption'],
-    tags: ['#process-design', '#calibration', '#dei'],
+    title: 'APAC hiring playbook',
+    description: 'Unified hiring process, candidate prep docs, interviewer calibration and onboarding flow.',
+    metric: 'Used across SG · AU · IN',
+  },
+  {
+    id: 'rpo-team',
+    status: 'LED',
+    companyId: 'thetradedesk',
+    title: 'RPO pod & DEI pipeline',
+    description: 'Led and upskilled a 4-person sourcing team, plus comp benchmarks for leadership.',
+    metric: '35–45% diverse pipeline',
+  },
+  // Google
+  {
+    id: 'declines',
+    status: 'OWNED',
+    companyId: 'google',
+    title: 'India declines desk',
+    description: 'Single point of contact for every declined offer in India, handled 360° end to end.',
+    metric: 'Delivery Superstar · Q1 2022',
   },
   {
     id: 'insights',
-    status: 'CONTRIBUTOR',
-    statusColor: 'bg-[#F8D2E2] text-[#9b2c5e]',
-    company: 'Google',
+    status: 'SHIPPED',
     companyId: 'google',
-    title: 'Talent Insights',
-    description: 'Contributed to a cross-team initiative analyzing decline patterns — decoding the why and where of candidate drop-offs to improve funnel quality.',
-    bullets: ['Decline RCA', 'Funnel quality', 'Leadership reporting'],
-    tags: ['#analytics', '#funnel', '#strategy'],
+    title: 'Talent insights: declines',
+    description: 'Analysed why and where candidates drop off to improve funnel quality.',
+    metric: 'Decline RCA for leadership',
+  },
+  {
+    id: 'sourcing-jams',
+    status: 'LED',
+    companyId: 'google',
+    title: 'Sourcing jams & onboarding',
+    description: 'Ran sourcing jams and buddied new sourcers to ramp them faster.',
+    metric: '50+ SWE closes · promoted in 1 yr',
+  },
+  // Thoughtworks
+  {
+    id: 'social-sourcing',
+    status: 'ADOPTED',
+    companyId: 'thoughtworks',
+    title: 'Social sourcing training',
+    description: 'Built training modules for sourcing on social platforms, plus data-driven closing for niche roles.',
+    metric: 'Team-wide playbook',
+  },
+  // Oracle
+  {
+    id: 'oracle-research',
+    status: 'SHIPPED',
+    companyId: 'oracle',
+    title: 'OCI & Linux talent mapping',
+    description: 'Boolean and X-Ray mapping for OCI, Linux, MySQL and ODA, with pool and CTC research for HMs.',
+    metric: 'Market insights for hiring managers',
   },
 ];
 
@@ -142,16 +197,16 @@ const Projects = () => {
           index="03"
           label="Notable Projects"
           title={[{ text: 'Built, not just' }, { text: 'billed.', className: 'text-white/30' }]}
-          aside="Initiatives that went beyond filling roles — founding teams, internal tooling, and process design."
+          aside="Founding teams, tooling and process work across Atlassian, Postman, The Trade Desk, Google, Thoughtworks and Oracle."
         />
 
         <FocusCard index={0}>
           <FeatureProject />
         </FocusCard>
 
-        <div className="grid md:grid-cols-2 gap-3 lg:gap-4 items-start">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {projects.map((p, index) => (
-            <FocusCard key={p.id} index={index + 1}>
+            <FocusCard key={p.id} index={(index % 4) + 1} className="h-full">
               <ProjectCard project={p} />
             </FocusCard>
           ))}
