@@ -6,6 +6,7 @@ import Projects from '../components/Projects';
 import CaseStudies from '../components/CaseStudies';
 import Skills from '../components/Skills';
 import Certifications from '../components/Certifications';
+import Photography from '../components/Photography';
 import Contact from '../components/Contact';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -54,6 +55,9 @@ const LandingPage = () => {
         </ScrollReveal>
         <ScrollReveal y={12} delay={170}>
           <Certifications />
+        </ScrollReveal>
+        <ScrollReveal y={12} delay={185}>
+          <Photography />
         </ScrollReveal>
         <ScrollReveal y={14} delay={200}>
           <Contact />

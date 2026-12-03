@@ -84,7 +84,7 @@ const Contact = () => {
           <div>
             <SectionHeading
               dark
-              index="08"
+              index="09"
               label="Let's Talk"
               title={[
                 { text: 'Hiring an engineering team?' },

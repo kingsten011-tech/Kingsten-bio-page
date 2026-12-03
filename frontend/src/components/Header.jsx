@@ -10,6 +10,7 @@ const navItems = [
   { id: 'projects', label: 'Projects' },
   { id: 'case-studies', label: 'Problems Solved' },
   { id: 'skills', label: 'Skills' },
+  { id: 'photography', label: 'Photography' },
   { id: 'contact', label: 'Contact' },
 ];
 const NAV_IDS = navItems.map((n) => n.id);
@@ -53,7 +54,7 @@ const Header = ({ scrolled }) => {
           <div className="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#CFEA6B] ring-offset-2 ring-offset-[#0a0a09]">
             <img src="/images/profile.jpg" alt="" className="w-full h-full object-cover" />
           </div>
-          <div className="font-mono text-[14px] tracking-tight">
+          <div className="font-mono text-[14px] tracking-tight whitespace-nowrap lg:hidden xl:block">
             <span className="text-white">kingsten-jones</span>
             <span className="text-white/45">.bio</span>
           </div>
@@ -69,7 +70,7 @@ const Header = ({ scrolled }) => {
                 onClick={() => scrollToSection(id)}
                 data-testid={`nav-${id}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative font-mono text-[12.5px] px-3.5 py-1.5 rounded-full transition-colors duration-300 ${
+                className={`relative font-mono text-[12.5px] whitespace-nowrap px-2.5 xl:px-3.5 py-1.5 rounded-full transition-colors duration-300 ${
                   isActive ? 'text-black' : 'text-white/55 hover:text-white'
                 }`}
               >
@@ -91,7 +92,7 @@ const Header = ({ scrolled }) => {
             <button
               onClick={() => scrollToSection('contact')}
               data-testid="get-in-touch-btn"
-              className="premium-btn premium-btn-lime btn-sheen inline-flex items-center gap-2 bg-[#CFEA6B] text-black hover:bg-white pl-5 pr-4 py-2.5 rounded-full font-mono text-[12.5px] hover:gap-3"
+              className="premium-btn premium-btn-lime btn-sheen inline-flex items-center gap-2 bg-[#CFEA6B] text-black hover:bg-white whitespace-nowrap pl-5 pr-4 py-2.5 rounded-full font-mono text-[12.5px] hover:gap-3"
             >
               Get In Touch
               <ArrowUpRight size={14} />
