@@ -17,7 +17,7 @@ const IN_PROGRESS = [
   {
     id: 'data-platform',
     tag: 'SUPER NICHE',
-    title: 'Data Platform Principal Search',
+    title: 'Data Platform Principal Hiring',
     body:
       'Hiring Senior and Principal engineers to build and architect a unified, real-time analytics platform from scratch: petabyte-scale distributed ingestion (Flink) and real-time MPP/OLAP query engines (StarRocks / Trino), from ground zero.',
     chips: ['Senior / Principal', 'Flink', 'StarRocks · Trino', 'Petabyte scale'],

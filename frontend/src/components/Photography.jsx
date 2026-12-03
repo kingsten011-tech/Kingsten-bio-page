@@ -223,7 +223,7 @@ const Photography = () => {
         <SectionHeading
           index="06"
           compact
-          label="Off the clock"
+          label="Street photographer"
           title={[{ text: 'Street photography,' }, { text: 'after dark.', className: 'text-white/30' }]}
           aside="Click any frame to open it full screen. ← → or swipe to browse, Esc to close."
         />

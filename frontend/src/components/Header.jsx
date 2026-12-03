@@ -11,7 +11,7 @@ const navItems = [
   { id: 'projects', label: 'Projects' },
   { id: 'case-studies', label: 'Problems Solved' },
   { id: 'skills', label: 'Skills' },
-  { id: 'photography', label: 'Photography' },
+  { id: 'photography', label: 'Street Photographer' },
   { id: 'contact', label: 'Contact' },
 ];
 const NAV_IDS = navItems.map((n) => n.id);
