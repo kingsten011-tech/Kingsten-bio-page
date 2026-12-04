@@ -26,7 +26,6 @@ const ACTIVE_ROW = 1.2; // fr weight of the hovered row
 const IDLE_ROW = 1; // fr weight of the other rows while one is hovered
 const ACTIVE_COL = 1.8; // flex-grow of the hovered tile
 const IDLE_COL = 0.9; // flex-grow of its row siblings
-const RESHUFFLE_PX = 240; // scroll distance between reshuffles
 const GAP = 12; // px, matches .amoeba-row gap
 const TILE_INSET = 34; // px: p-4 padding (2 × 16) + 1px border each side
 
@@ -152,32 +151,18 @@ const HoverTileGrid = ({ items, testIdPrefix, rowBase = ROW_BASE, fill = false }
 
   const reshuffle = useCallback(() => setSizes(makeSizes(items.length)), [items.length]);
 
-  // New sizes each time the grid scrolls into view, and again every so often while scrolling past.
+  // New sizes each time the grid scrolls into view. (Not during scrolling: resizing
+  // the grid while you scroll forces layout work every frame and makes scrolling stutter.)
   useEffect(() => {
     const el = rootRef.current;
     if (!el || reducedMotion) return undefined;
     let inView = false;
-    let lastY = window.scrollY;
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !inView) {
-        reshuffle();
-        lastY = window.scrollY;
-      }
+      if (entry.isIntersecting && !inView && !activeRef.current) reshuffle();
       inView = entry.isIntersecting;
     });
     io.observe(el);
-    const onScroll = () => {
-      if (!inView || activeRef.current) return;
-      if (Math.abs(window.scrollY - lastY) > RESHUFFLE_PX) {
-        lastY = window.scrollY;
-        reshuffle();
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => io.disconnect();
   }, [reshuffle, reducedMotion]);
 
   const rows = useMemo(() => {

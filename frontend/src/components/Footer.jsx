@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail, Linkedin, ArrowUpRight, ArrowUp } from 'lucide-react';
-import { scrollToElement } from '../hooks/useSectionScroll';
+import { scrollToElement } from '../lib/scrollToElement';
 
 const Footer = () => {
   const year = new Date().getFullYear();

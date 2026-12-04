@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Magnetic, useActiveSection } from './motion/Advanced';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { scrollToElement } from '../hooks/useSectionScroll';
+import { scrollToElement } from '../lib/scrollToElement';
 
 const navItems = [
   { id: 'about', label: 'About' },

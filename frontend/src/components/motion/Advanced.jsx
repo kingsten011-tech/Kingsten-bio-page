@@ -242,26 +242,26 @@ export const Stagger = ({ children, index = 0, className = '' }) => {
   );
 };
 
-/** Returns the id of the section currently nearest the top of the viewport. */
+/**
+ * Returns the id of the section crossing a line 35% down the viewport.
+ * Uses an IntersectionObserver, so scrolling never forces a layout measurement.
+ */
 export const useActiveSection = (ids) => {
   const [active, setActive] = useState(null);
   useEffect(() => {
-    const onScroll = () => {
-      const probe = window.innerHeight * 0.35;
-      let current = null;
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= probe) current = id;
-      });
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
+    const crossing = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? crossing.add(e.target.id) : crossing.delete(e.target.id)));
+        setActive(ids.find((id) => crossing.has(id)) ?? null);
+      },
+      { rootMargin: '-35% 0px -65% 0px' }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, [ids]);
   return active;
 };

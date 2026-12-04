@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 import { CountUp, Magnetic, RevealText } from './motion/Advanced';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import HeroGlassLight from './motion/HeroGlassLight';
 import CardGlowBorder from './motion/CardGlowBorder';
-import { scrollToElement } from '../hooks/useSectionScroll';
+import { scrollToElement } from '../lib/scrollToElement';
 
 const TERMINAL_CMD = 'whoami --role="recruiter" --years=8';
 
@@ -210,8 +210,6 @@ const Hero = () => {
     scrollToElement(document.getElementById(id), { immediate: reducedMotion });
 
   // Gentle parallax: the right-hand column drifts up slower than the page.
-  const { scrollY } = useScroll();
-  const panelY = useTransform(scrollY, [0, 700], [0, reducedMotion ? 0 : -50]);
 
   return (
     <section
@@ -315,14 +313,14 @@ const Hero = () => {
             </div>
           </div>
 
-          <motion.div style={{ y: panelY }} className="hero-reveal hero-reveal-delay-2 space-y-3">
+          <div className="hero-reveal hero-reveal-delay-2 space-y-3">
             <TerminalWindow />
             <div className="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
               <StatBox value={8} suffix="+" label="Years" />
               <StatBox value={250} suffix="+" label="Hires" />
               <StatBox value={5} label="Markets" />
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="hero-reveal hero-reveal-delay-3">

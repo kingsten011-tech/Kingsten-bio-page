@@ -25,7 +25,14 @@ const SparkProvider = () => {
     const cooldown = new WeakMap();
     const maxSparks = window.innerWidth < 768 ? 2 : 4;
 
+    // Cards sliding under a still pointer while scrolling shouldn't spray sparks.
+    let lastScroll = 0;
+    const onScroll = () => {
+      lastScroll = performance.now();
+    };
+
     const onOver = (event) => {
+      if (performance.now() - lastScroll < 200) return;
       const el = event.target.closest(SPARK_SELECTOR);
       if (!el) return;
 
@@ -43,7 +50,11 @@ const SparkProvider = () => {
     };
 
     document.addEventListener('mouseover', onOver, { passive: true });
-    return () => document.removeEventListener('mouseover', onOver);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      document.removeEventListener('mouseover', onOver);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [sparks]);
 
   return null;
