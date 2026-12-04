@@ -19,6 +19,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---- Section snapping (native CSS: runs on the compositor, keeps up with 120/144Hz) ----
+   Phones/tablets: sections are taller than the screen, so it only eases onto a
+   section start when you stop near one, and long sections scroll freely.
+   Laptops/desktops use directional paging instead (hooks/useSectionSnap.js). */
+html:has(.scroll-flow-page) { scroll-snap-type: y proximity; }
+.scroll-flow-page #hero,
+.scroll-flow-page main section[id] { scroll-snap-align: start; }
+.scroll-flow-page footer { scroll-snap-align: end; }
+@media (min-width: 1024px) and (min-height: 600px) {
+  /* Full-screen panels: directional paging is handled by useSectionSnap */
+  html:has(.scroll-flow-page) { scroll-snap-type: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.scroll-flow-page) { scroll-snap-type: none; }
+}
+
 /* ---- Full-screen section panels (laptop / desktop) ----
    Each section fills exactly one screen: the floating nav sits in the top
    padding, the content is centred in the rest. Sizes inside use vh so the
